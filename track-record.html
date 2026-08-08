@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB Track Record - Verified live execution metrics, audited Myfxbook performance ledger, and FX Blue telemetry dashboard.">
+    <meta name="description" content="TraderProDXB Track Record - Live verified execution metrics and automated publication status via FX Blue.">
     <title>Track Record | TraderProDXB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,7 @@
             --bb-card-hover: #1A202C;
             --bb-red: #E31B23;
             --bb-red-hover: #ff222d;
-            --bb-green: #22c55e;
-            --border: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
             --text-main: #FFFFFF;
             --text-muted: #94A3B8;
             --font-sans: 'Inter', sans-serif;
@@ -24,503 +23,462 @@
             --font-mono: 'JetBrains Mono', monospace;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: var(--bb-dark); color: var(--text-main); font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; padding-bottom: 60px; }
-
-        /* Navigation Header (25/75 Luxury Split) */
-        header { background: rgba(7, 9, 14, 0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2rem; gap: 2rem; }
-
-        /* 25% Left Brand Area */
-        .brand-logo-wrap { flex: 0 0 25%; display: flex; flex-direction: column; align-items: flex-start; }
-        .brand-logo { display: inline-block; text-decoration: none; }
-        .brand-logo img { width: 95px; height: 95px; border-radius: 14px; object-fit: cover; border: 2px solid var(--bb-red); box-shadow: 0 0 20px rgba(227, 27, 35, 0.35); transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .brand-logo:hover img { transform: scale(1.03); box-shadow: 0 0 28px rgba(227, 27, 35, 0.55); }
-        .brand-reserved-space { height: 10px; width: 100%; }
-
-        /* 75% Right Navigation & CTA Area */
-        .nav-right-wrap { flex: 0 0 75%; display: flex; justify-content: flex-end; align-items: center; gap: 1.25rem; }
-        .nav-compact-wrap { display: flex; align-items: center; gap: 0.35rem; background: rgba(18, 22, 32, 0.65); border: 1px solid var(--border); padding: 6px 12px; border-radius: 40px; }
-        nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-        nav::-webkit-scrollbar { display: none; }
-        nav a { color: var(--text-muted); text-decoration: none; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; padding: 0.5rem 0.9rem; border-radius: 20px; transition: all 0.2s ease; white-space: nowrap; }
-        nav a:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.05); }
-        nav a.active { color: #FFF; background: var(--bb-red); font-weight: 700; box-shadow: 0 0 14px rgba(227, 27, 35, 0.4); }
-
-        /* High-Converting Broker CTA Pill */
-        .cta-broker-pill {
-            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-            color: #000 !important;
-            font-weight: 800 !important;
-            font-size: 0.8rem !important;
-            text-transform: uppercase;
-            padding: 0.65rem 1.35rem !important;
-            border-radius: 30px !important;
-            text-decoration: none;
-            box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
-            transition: all 0.25s ease !important;
-            white-space: nowrap;
-            letter-spacing: 0.5px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .cta-broker-pill:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 0 25px rgba(16, 185, 129, 0.7);
-            filter: brightness(1.1);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        /* Continuous Loop Marquee Ticker Tape */
-        #live-ticker-container { width: 100%; background-color: #04060A; border-bottom: 1px solid var(--border); padding: 7px 0; overflow: hidden; position: relative; }
-        .ticker-marquee { display: flex; width: max-content; animation: ticker-scroll 32s linear infinite; }
-        .ticker-marquee:hover { animation-play-state: paused; }
-        @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .ticker-group { display: flex; align-items: center; gap: 12px; padding-right: 12px; }
-        .ticker-item { font-family: var(--font-mono); font-size: 0.75rem; background: var(--bb-card); padding: 4px 12px; border-radius: 6px; border: 1px solid var(--border); display: flex; gap: 8px; white-space: nowrap; }
-        .closed-badge { font-size: 0.6rem; background: rgba(148, 163, 184, 0.15); color: #94a3b8; padding: 1px 5px; border-radius: 3px; font-weight: 600; }
-        .pos-up { color: var(--bb-green) !important; }
-        .neg-down { color: var(--bb-red) !important; }
+        body {
+            background-color: var(--bb-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
 
-        /* Social Media Contacts Bar */
-        .social-contacts-bar {
-            background: #0B0E14;
+        /* Navigation Header */
+        header {
+            background: rgba(7, 9, 14, 0.95);
+            backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
-            padding: 10px 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .social-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: 600;
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 20px;
-            transition: all 0.2s ease;
-        }
-        .social-chip svg { width: 14px; height: 14px; fill: currentColor; }
-        .social-chip:hover { color: #FFF; border-color: var(--bb-red); background: rgba(227, 27, 35, 0.1); transform: translateY(-1px); }
-
-        /* Container & Layout */
-        .container { max-width: 1400px; margin: 3.5rem auto; padding: 0 2rem; display: flex; flex-direction: column; align-items: center; }
-        .page-header { text-align: center; margin-bottom: 2.5rem; width: 100%; }
-        .page-title { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: -0.5px; }
-        .page-desc { color: var(--text-muted); font-size: 1.05rem; }
-
-        /* Dashboard Grid System */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            padding: 1rem 2rem;
             gap: 2rem;
-            width: 100%;
-            margin-bottom: 2.5rem;
         }
 
-        /* Widget Container Styling */
-        .widget-card {
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            padding: 2rem;
-            border-radius: 16px;
-            border-top: 4px solid var(--bb-red);
+        /* Modern Top-Left Brand Logo & Title Area */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            width: 95px;
+            height: 95px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--bb-red);
+            box-shadow: 0 0 20px rgba(227, 27, 35, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .brand-logo:hover img {
+            transform: scale(1.04);
+            box-shadow: 0 0 28px rgba(227, 27, 35, 0.5);
+        }
+
+        .brand-text {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
-        .widget-card.full-width {
-            grid-column: 1 / -1;
-            max-width: 900px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .widget-card:hover {
-            transform: translateY(-2px);
-            border-top-color: var(--bb-red-hover);
-        }
-
-        .widget-header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .widget-title {
+        .brand-title {
             font-family: var(--font-heading);
-            font-size: 1.05rem;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .brand-title span {
+            color: var(--bb-red);
+        }
+
+        .brand-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Navigation Scroll Wrapper & Dynamic Cues (Top-Right Alignment) */
+        .nav-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            flex-grow: 1;
+            max-width: 850px;
+            justify-content: flex-end;
+            background: rgba(18, 22, 32, 0.6);
+            border: 1px solid var(--border);
+            padding: 6px 8px;
+            border-radius: 40px;
+        }
+
+        /* Gradient Mask Indicators for Hidden Scrollable Content */
+        .nav-wrapper::before,
+        .nav-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 36px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 40px;
+        }
+
+        .nav-wrapper::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(18, 22, 32, 0.95), transparent);
+        }
+
+        .nav-wrapper::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(18, 22, 32, 0.95), transparent);
+        }
+
+        .nav-wrapper.can-scroll-left::before { opacity: 1; }
+        .nav-wrapper.can-scroll-right::after { opacity: 1; }
+
+        /* Directional Arrow Controls */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(7, 9, 14, 0.9);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            font-size: 0.7rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .nav-arrow:hover {
+            background: var(--bb-red);
+            border-color: var(--bb-red);
+            color: #FFF;
+        }
+
+        .nav-arrow.left { left: 8px; }
+        .nav-arrow.right { right: 8px; }
+
+        .nav-wrapper.can-scroll-left .nav-arrow.left,
+        .nav-wrapper.can-scroll-right .nav-arrow.right {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Nav Track */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 2px 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            width: 100%;
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid transparent;
+            flex-shrink: 0;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        nav a.active {
+            color: #FFFFFF;
+            font-size: 0.85rem;
             font-weight: 700;
+            border-color: var(--bb-red);
+            background: var(--bb-red);
+            box-shadow: 0 0 12px rgba(227, 27, 35, 0.4);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 3.5rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .publisher-highlight {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            color: var(--bb-red);
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--bb-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--bb-red);
+        }
+
+        .card h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
             color: var(--text-main);
         }
 
-        .verified-badge {
-            background: rgba(34, 197, 94, 0.15);
-            color: var(--bb-green);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .widget-content-wrap {
-            width: 100%;
+        .track-list {
+            list-style: none;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            border-radius: 8px;
-            background: rgba(4, 6, 10, 0.4);
-            border: 1px solid var(--border);
-            padding: 10px;
+            flex-direction: column;
+            gap: 1rem;
         }
 
-        .widget-card iframe {
-            width: 100%;
-            max-width: 400px;
-            height: 200px;
-            border: none;
+        .track-list li {
+            position: relative;
+            padding-left: 1.8rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            line-height: 1.5;
         }
 
-        .widget-card a {
-            display: inline-block;
-            line-height: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .widget-card a:hover {
-            opacity: 0.92;
-        }
-
-        .widget-card img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-
-        .widget-footer-note {
-            margin-top: 1.25rem;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            text-align: center;
-            width: 100%;
-        }
-
-        .widget-footer-note a {
+        .track-list li::before {
+            content: "■";
+            position: absolute;
+            left: 0;
             color: var(--bb-red);
-            text-decoration: underline;
-            font-weight: 600;
+            font-size: 0.8rem;
+            top: 2px;
+        }
+
+        .track-list li strong {
+            color: var(--bb-red);
+            font-family: var(--font-mono);
         }
 
         .banner-wrap {
             text-align: center;
-            margin: 1rem 0 3rem 0;
+            margin: 3rem 0;
             padding: 1.5rem;
             background: var(--bb-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 8px;
             display: flex;
             justify-content: center;
-            width: 100%;
-            max-width: 900px;
         }
 
         /* Footer */
-        footer { border-top: 1px solid var(--border); padding: 3.5rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; background: #040508; width: 100%; margin-top: 4rem; }
-        .disclaimer { font-size: 0.75rem; color: #64748B; margin-top: 1.5rem; max-width: 950px; margin-left: auto; margin-right: auto; line-height: 1.6; text-align: justify; }
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            background: #040508;
+        }
+
+        .disclaimer {
+            font-size: 0.75rem;
+            color: #64748B;
+            margin-top: 1.5rem;
+            max-width: 950px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            text-align: justify;
+            text-justify: inter-word;
+        }
 
         @media (max-width: 900px) {
-            .nav-container { flex-direction: column; align-items: flex-start; gap: 1rem; }
-            .brand-logo-wrap { width: 100%; flex: 0 0 100%; }
-            .nav-right-wrap { width: 100%; flex: 0 0 100%; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-            .nav-compact-wrap { width: 100%; overflow-x: auto; }
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem 1.25rem;
+                gap: 1.2rem;
+            }
+            .brand-logo img {
+                width: 70px;
+                height: 70px;
+            }
+            .nav-wrapper {
+                width: 100%;
+                max-width: 100%;
+            }
             .page-title { font-size: 2rem; }
-            .dashboard-grid { grid-template-columns: 1fr; }
-            .widget-card { padding: 1.25rem; }
-            .widget-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .disclaimer { text-align: left; }
         }
     </style>
 </head>
 <body>
     <header>
         <div class="nav-container">
-            <!-- 25% Left Brand Area -->
-            <div class="brand-logo-wrap">
-                <a href="index.html" class="brand-logo">
-                    <img src="https://raw.githubusercontent.com/traderprodxb/traderprodxb.github.io/b8e68974a326e5673d9a624586270521728f986d/grok_image_x4tfufj.jpg" alt="TraderProDXB Logo">
-                </a>
-                <div class="brand-reserved-space"></div>
-            </div>
-
-            <!-- 75% Right Navigation & Isolated Broker CTA -->
-            <div class="nav-right-wrap">
-                <div class="nav-compact-wrap">
-                    <nav>
-                        <a href="index.html">Home</a>
-                        <a href="infrastructure.html">Infrastructure</a>
-                        <a href="journey.html">Journey</a>
-                        <a href="track-record.html" class="active">Track Record</a>
-                        <a href="positionsize.html">Position Size</a>
-                        <a href="faq.html">FAQ</a>
-                    </nav>
+            <!-- Top-Left Branding Element -->
+            <a href="index.html" class="brand-logo">
+                <img src="https://raw.githubusercontent.com/traderprodxb/traderprodxb.github.io/b8e68974a326e5673d9a624586270521728f986d/grok_image_x4tfufj.jpg" alt="TraderProDXB Logo">
+                <div class="brand-text">
+                    <span class="brand-title">TraderPro<span>DXB</span></span>
+                    <span class="brand-subtitle">Systemic Trading Hub</span>
                 </div>
-                <a href="https://go.blackbull.com/visit/?bta=43394&nci=8017" target="_top" class="cta-broker-pill">Trade on BlackBull</a>
+            </a>
+            
+            <!-- Top-Right Scrollable Pill Navigation -->
+            <div class="nav-wrapper" id="navWrapper">
+                <button class="nav-arrow left" id="scrollLeft" aria-label="Scroll Left">&#10094;</button>
+                <nav id="navContainer">
+                    <a href="index.html">Home</a>
+                    <a href="infrastructure.html">Infrastructure</a>
+                    <a href="journey.html">Journey</a>
+                    <a href="track-record.html" class="active">Track Record</a>
+                    <a href="positionsize.html">Position Size</a>
+                    <a href="faq.html">FAQ</a>
+                </nav>
+                <button class="nav-arrow right" id="scrollRight" aria-label="Scroll Right">&#10095;</button>
             </div>
         </div>
     </header>
 
-    <!-- Social Media Contacts Bar -->
-    <div class="social-contacts-bar">
-        <a href="https://t.me/traderprodxb" target="_blank" class="social-chip">
-            <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.012-1.252-.242-1.865-.442-752-.245-1.349-.375-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.12.098.153.228.166.331.011.095.025.312.011.482z"/></svg>
-            Telegram Channel
-        </a>
-        <a href="https://twitter.com/traderprodxb" target="_blank" class="social-chip">
-            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            X (Twitter)
-        </a>
-        <a href="https://instagram.com/traderprodxb" target="_blank" class="social-chip">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            Instagram
-        </a>
-        <a href="mailto:support@traderprodxb.bio" class="social-chip">
-            <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.717v15.43h24v-15.43l-12 9.717z"/></svg>
-            Direct Support
-        </a>
-    </div>
-
-    <!-- Infinite Continuous Marquee Ticker -->
-    <div id="live-ticker-container">
-        <div class="ticker-marquee">
-            <div class="ticker-group" id="tickerGroup1">
-                <div class="ticker-item" id="ticker-USTECH"><span class="symbol">USTECH</span> <span class="price">22,850.50</span> <span class="delta pos-up">+145.20 (+0.64%)</span> <span class="closed-badge">CLOSED</span></div>
-                <div class="ticker-item" id="ticker-XAUUSD"><span class="symbol">XAUUSD</span> <span class="price">3,340.20</span> <span class="delta pos-up">+$18.40 (+0.55%)</span> <span class="closed-badge">CLOSED</span></div>
-                <div class="ticker-item" id="ticker-WTI"><span class="symbol">WTI</span> <span class="price">74.80</span> <span class="delta neg-down">-$0.85 (-1.12%)</span> <span class="closed-badge">CLOSED</span></div>
-                <div class="ticker-item" id="ticker-EURUSD"><span class="symbol">EURUSD</span> <span class="price">1.0852</span> <span class="delta pos-up">+0.0012 (+0.11%)</span> <span class="closed-badge">CLOSED</span></div>
-                <div class="ticker-item" id="ticker-USDJPY"><span class="symbol">USDJPY</span> <span class="price">154.20</span> <span class="delta neg-down">-0.45 (-0.29%)</span> <span class="closed-badge">CLOSED</span></div>
-                <div class="ticker-item" id="ticker-BTCUSD"><span class="symbol">BTCUSD</span> <span class="price">65,420.00</span> <span class="delta pos-up">+$1,240.00 (+1.93%)</span></div>
-                <div class="ticker-item" id="ticker-ETHUSD"><span class="symbol">ETHUSD</span> <span class="price">3,480.10</span> <span class="delta pos-up">+$82.30 (+2.42%)</span></div>
-                <div class="ticker-item" id="ticker-TSLA"><span class="symbol">TSLA</span> <span class="price">218.40</span> <span class="delta neg-down">-$3.10 (-1.40%)</span> <span class="closed-badge">CLOSED</span></div>
-            </div>
-            <div class="ticker-group" id="tickerGroup2"></div>
-        </div>
-    </div>
-
     <div class="container">
-        <div class="page-header">
-            <h1 class="page-title">Live Track Record</h1>
-            <p class="page-desc">Transparent execution ledger demonstrating strict procedural adherence and real-time telemetry.</p>
+        <h1 class="page-title">Verified Track Record</h1>
+        <div class="publisher-highlight">Automated Trade Publishing: FX Blue (TraderProDXB4M)</div>
+
+        <div class="card">
+            <h2>Live Publishing Parameters</h2>
+            <ul class="track-list">
+                <li>Automated publication verified via <strong>FXBlue.com Publisher EA for MT5 v2.06</strong></li>
+                <li>Live publication stream linked to account ID: <strong>TraderProDXB4M</strong></li>
+                <li>Execution environment running continuously on BlackBull Markets live MT5 terminal</li>
+                <li>Systemic session protection active: Outside Dubai trading hours, all positions are automatically closed to eliminate weekend/overnight market exposure</li>
+                <li>Verified multi-asset execution across FX, Indices, Commodities, and Crypto instruments</li>
+                <li>Independent analytics tracking win rate, drawdown, expectancy, and profit factor in real-time</li>
+            </ul>
         </div>
 
-        <!-- MyFxBook Widget Card (Full Width) -->
-        <div class="widget-card full-width" style="margin-bottom: 3rem;">
-            <div class="widget-header">
-                <span class="widget-title">Audited Real-Time Execution Ledger</span>
-                <span class="verified-badge">Read-Only Investor API Verified</span>
-            </div>
-            <a href="https://www.myfxbook.com/statements/12106666/statement.pdf" target="_blank" rel="noopener">
-                <img alt="MyFxBook Performance Widget" src="https://widget.myfxbook.com/widget/widget.png?accountOid=12106666&type=6" />
-            </a>
-            <p class="widget-footer-note">
-                Click widget above to inspect full performance statement or <a href="https://www.myfxbook.com/statements/12106666/statement.pdf" target="_blank" rel="noopener">Download Official Audit PDF</a>.
-            </p>
-        </div>
-
-        <div class="page-header" style="margin-bottom: 2rem;">
-            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700;">FX Blue Telemetry Dashboard</h2>
-            <p class="page-desc" style="font-size: 0.95rem;">Granular analytics streams displaying risk profiles, drawdowns, duration, and execution distribution.</p>
-        </div>
-
-        <!-- FX Blue 20-Widget Responsive Grid -->
-        <div class="dashboard-grid">
-            <!-- 1. Account Info -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Account Info</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_accountinfo&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 2. Account Stats -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Account Stats</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_accountstats&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 3. Account Risk -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Account Risk & Exposure</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_accountrisk&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 4. Cumulative Profit -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Cumulative Profit</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_cumulativeprofit&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 5. Cumulative Return -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Cumulative Return</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_cumulativereturn&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 6. Balance Drawdown -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Balance Drawdown (%)</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_balancedrawdown&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 7. Floating P/L -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Floating P/L</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_floatingpl&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 8. Daily Performance -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Daily Performance</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_daily&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 9. Weekly Return -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Weekly Return</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_weeklyreturn&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 10. Monthly Performance -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Monthly Performance</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_monthly&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 11. Monthly Return -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Monthly Return (%)</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_monthlyreturn&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 12. Weekly Return Spread -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Weekly Return Spread</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_returnspreadweeks&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 13. Trade Counts -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Trade Frequency Counts</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_tradecounts&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 14. Trade Duration -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Trade Duration Tracking</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_tradeduration&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 15. Consecutive Runs -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Consecutive Winning/Losing Runs</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_consecutiveruns&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 16. Weekly Win/Loss -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Weekly Win/Loss Breakdown</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_winlossweekly&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 17. Day of Week Profit -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Day of Week Profit</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_dowprofit&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 18. Day of Week Trades -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Day of Week Trade Counts</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_dowtrades&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 19. Hour of Day Profit -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Hour of Day Profit</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_hourprofit&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-
-            <!-- 20. Magic Trades -->
-            <div class="widget-card">
-                <div class="widget-header"><span class="widget-title">Magic Number Trade Breakdown</span><span class="verified-badge">Live Feed</span></div>
-                <div class="widget-content-wrap"><iframe src="//www.fxblue.com/fxbluechart.aspx?c=ch_magictrades&id=TraderProDXB4M" frameborder="0" width="400" height="200"><a href="//www.fxblue.com">FX Blue Tools</a></iframe></div>
-            </div>
-        </div>
-
-        <!-- BlackBull Affiliate Banner -->
         <div class="banner-wrap">
-            <a href="https://go.blackbull.com/visit/?bta=43394&nci=8019" target="_top">
-                <img border="0" src="https://blackbullmarkets.ck-cdn.com/tn/serve/?cid=573582" width="320" height="50" style="max-width:100%; height:auto;" alt="BlackBull Track Record">
-            </a>
+            <a href="https://go.blackbull.com/visit/?bta=43394&nci=8017" Target="_Top"><img border="0" src="https://blackbullmarkets.ck-cdn.com/tn/serve/?cid=573597" width="970" height="250" style="max-width:100%; height:auto;" alt="BlackBull Infrastructure"></a>
         </div>
     </div>
 
     <footer>
         <p>&copy; 2026 TraderProDXB. All Rights Reserved. Partnered with BlackBull Markets.</p>
-        <div class="disclaimer">
-            <p><strong>Financial & Risk Disclaimer:</strong> Trading foreign exchange (Forex), Contracts for Difference (CFDs), and other leveraged financial instruments carries a high level of risk and may not be suitable for all investors. Leverage can work against you as well as for you, and losses can exceed initial deposits. Before deciding to trade or invest, you should carefully consider your investment objectives, level of experience, and risk appetite.</p>
-            <p style="margin-top: 0.5rem;">All performance data, trade history, and execution metrics published on this website are provided strictly for educational and informational purposes. Past performance is not indicative of future results. TraderProDXB is not a registered financial advisor or broker-dealer and does not provide personal financial advice. Any investment decisions made based on information contained on this site are solely the responsibility of the individual trader.</p>
-        </div>
+        <p class="disclaimer">
+            <strong>Financial & Risk Disclosure:</strong> Trading foreign exchange (Forex), contracts for difference (CFDs), and other leveraged financial derivatives carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you, and losses can exceed your initial deposits. Before deciding to trade CFDs or any other financial instrument, you should carefully consider your investment objectives, level of experience, and risk appetite. Content provided on TraderProDXB is for educational and informational purposes only and does not constitute financial, investment, or trading advice. Past performance is not indicative of future results.
+        </p>
     </footer>
 
-    <!-- Scripts: Marquee Duplication & Crypto WebSocket Streaming -->
+    <!-- Interactive Navigation Scripts -->
     <script>
-        // Duplicate Ticker Content for Continuous Loop
-        const grp1 = document.getElementById('tickerGroup1');
-        const grp2 = document.getElementById('tickerGroup2');
-        if (grp1 && grp2) grp2.innerHTML = grp1.innerHTML;
+        const nav = document.getElementById('navContainer');
+        const navWrapper = document.getElementById('navWrapper');
+        const btnLeft = document.getElementById('scrollLeft');
+        const btnRight = document.getElementById('scrollRight');
 
-        // Crypto WebSocket Streaming
-        function startCryptoWebSocket() {
-            const ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@ticker/ethusdt@ticker');
-            ws.onmessage = (event) => {
-                const data = JSON.parse(event.data);
-                const symbol = data.s === 'BTCUSDT' ? 'BTCUSD' : data.s === 'ETHUSDT' ? 'ETHUSD' : null;
-                if (!symbol) return;
-                const price = parseFloat(data.c).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-                const priceChange = parseFloat(data.p);
-                const percentChange = parseFloat(data.P);
-                const sign = priceChange >= 0 ? '+' : '';
-                const colorClass = priceChange >= 0 ? 'pos-up' : 'neg-down';
+        function updateNavState() {
+            if (!nav) return;
+            const scrollLeft = nav.scrollLeft;
+            const maxScroll = nav.scrollWidth - nav.clientWidth;
 
-                document.querySelectorAll(`#ticker-${symbol}`).forEach(item => {
-                    item.querySelector('.price').innerText = price;
-                    const deltaEl = item.querySelector('.delta');
-                    deltaEl.className = `delta ${colorClass}`;
-                    deltaEl.innerText = `${sign}$${Math.abs(priceChange).toFixed(2)} (${sign}${percentChange.toFixed(2)}%)`;
-                });
-            };
-            ws.onclose = () => setTimeout(startCryptoWebSocket, 5000);
+            if (nav.scrollWidth > nav.clientWidth) {
+                if (scrollLeft > 5) {
+                    navWrapper.classList.add('can-scroll-left');
+                } else {
+                    navWrapper.classList.remove('can-scroll-left');
+                }
+
+                if (scrollLeft < maxScroll - 5) {
+                    navWrapper.classList.add('can-scroll-right');
+                } else {
+                    navWrapper.classList.remove('can-scroll-right');
+                }
+            } else {
+                navWrapper.classList.remove('can-scroll-left', 'can-scroll-right');
+            }
         }
-        document.addEventListener('DOMContentLoaded', startCryptoWebSocket);
+
+        function centerActiveButton() {
+            const activeBtn = nav.querySelector('a.active');
+            if (activeBtn) {
+                const navWidth = nav.clientWidth;
+                const activeLeft = activeBtn.offsetLeft;
+                const activeWidth = activeBtn.clientWidth;
+
+                const targetScroll = activeLeft - (navWidth / 2) + (activeWidth / 2);
+                
+                nav.scrollTo({
+                    left: targetScroll,
+                    behavior: 'smooth'
+                });
+            }
+            setTimeout(updateNavState, 300);
+        }
+
+        btnLeft.addEventListener('click', () => {
+            nav.scrollBy({ left: -200, behavior: 'smooth' });
+        });
+
+        btnRight.addEventListener('click', () => {
+            nav.scrollBy({ left: 200, behavior: 'smooth' });
+        });
+
+        nav.addEventListener('scroll', updateNavState);
+        window.addEventListener('resize', () => {
+            centerActiveButton();
+            updateNavState();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            centerActiveButton();
+        });
     </script>
 </body>
 </html>
