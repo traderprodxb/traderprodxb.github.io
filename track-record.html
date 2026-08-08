@@ -3,473 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB Infrastructure - Institutional-grade execution environment powered by BlackBull Markets.">
-    <title>Infrastructure | TraderProDXB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Track Record | TraderProDXB</title>
     <style>
         :root {
-            --bb-dark: #07090E;
-            --bb-card: #121620;
-            --bb-card-hover: #1A202C;
-            --bb-red: #E31B23;
-            --bb-red-hover: #ff222d;
-            --border: rgba(255, 255, 255, 0.1);
-            --text-main: #FFFFFF;
-            --text-muted: #94A3B8;
-            --font-sans: 'Inter', sans-serif;
-            --font-heading: 'Montserrat', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
+            --bg-color: #0b0e14;
+            --card-bg: #131822;
+            --accent-green: #00ecb9;
+            --accent-blue: #00bfff;
+            --text-main: #ffffff;
+            --text-muted: #8a99ad;
+            --border-color: #1e2636;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bb-dark);
+            background-color: var(--bg-color);
             color: var(--text-main);
-            font-family: var(--font-sans);
             line-height: 1.6;
-            overflow-x: hidden;
-            padding-bottom: 60px;
         }
 
-        /* Navigation Header */
+        /* Luxury 25/75 Split Header */
         header {
-            background: rgba(7, 9, 14, 0.95);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(19, 24, 34, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            gap: 2rem;
+        .logo-container {
+            flex: 25;
         }
 
-        /* Modern Top-Left Brand Logo & Title Area */
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .brand-logo img {
-            width: 95px;
-            height: 95px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 2px solid var(--bb-red);
-            box-shadow: 0 0 20px rgba(227, 27, 35, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .brand-logo:hover img {
-            transform: scale(1.04);
-            box-shadow: 0 0 28px rgba(227, 27, 35, 0.5);
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand-title {
-            font-family: var(--font-heading);
-            font-size: 1.35rem;
-            font-weight: 900;
+        .logo-container a {
+            font-size: 1.25rem;
+            font-weight: 800;
             color: var(--text-main);
-            letter-spacing: -0.5px;
-            text-transform: uppercase;
-            line-height: 1.1;
-        }
-
-        .brand-title span {
-            color: var(--bb-red);
-        }
-
-        .brand-subtitle {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--text-muted);
+            text-decoration: none;
             letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-top: 4px;
         }
 
-        /* Navigation Scroll Wrapper & Dynamic Cues (Top-Right Alignment) */
-        .nav-wrapper {
-            position: relative;
+        .logo-container a span {
+            color: var(--accent-green);
+        }
+
+        .nav-container {
+            flex: 75;
             display: flex;
-            align-items: center;
-            overflow: hidden;
-            flex-grow: 1;
-            max-width: 850px;
             justify-content: flex-end;
-            background: rgba(18, 22, 32, 0.6);
-            border: 1px solid var(--border);
-            padding: 6px 8px;
-            border-radius: 40px;
-        }
-
-        /* Gradient Mask Indicators for Hidden Scrollable Content */
-        .nav-wrapper::before,
-        .nav-wrapper::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 36px;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 40px;
-        }
-
-        .nav-wrapper::before {
-            left: 0;
-            background: linear-gradient(to right, rgba(18, 22, 32, 0.95), transparent);
-        }
-
-        .nav-wrapper::after {
-            right: 0;
-            background: linear-gradient(to left, rgba(18, 22, 32, 0.95), transparent);
-        }
-
-        .nav-wrapper.can-scroll-left::before { opacity: 1; }
-        .nav-wrapper.can-scroll-right::after { opacity: 1; }
-
-        /* Directional Arrow Controls */
-        .nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(7, 9, 14, 0.9);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 3;
-            font-size: 0.7rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.25s ease;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            gap: 25px;
         }
 
-        .nav-arrow:hover {
-            background: var(--bb-red);
-            border-color: var(--bb-red);
-            color: #FFF;
-        }
-
-        .nav-arrow.left { left: 8px; }
-        .nav-arrow.right { right: 8px; }
-
-        .nav-wrapper.can-scroll-left .nav-arrow.left,
-        .nav-wrapper.can-scroll-right .nav-arrow.right {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Nav Track */
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            padding: 2px 8px;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-            width: 100%;
-        }
-
-        nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        nav a {
+        .nav-container nav a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-container nav a:hover, .nav-container nav a.active {
+            color: var(--accent-green);
+        }
+
+        .broker-cta {
+            background: linear-gradient(135deg, #00ecb9, #00bfff);
+            color: #0b0e14;
+            padding: 8px 18px;
             border-radius: 20px;
-            border: 1px solid transparent;
-            flex-shrink: 0;
-        }
-
-        nav a:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        nav a.active {
-            color: #FFFFFF;
-            font-size: 0.85rem;
             font-weight: 700;
-            border-color: var(--bb-red);
-            background: var(--bb-red);
-            box-shadow: 0 0 12px rgba(227, 27, 35, 0.4);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
         }
 
-        /* Layout Container */
+        .broker-cta:hover {
+            opacity: 0.9;
+        }
+
+        /* Ticker Marquee */
+        .ticker-wrap {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+            white-space: nowrap;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: marquee 35s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .ticker-item .positive { color: var(--accent-green); }
+        .ticker-item .negative { color: #ff4d4d; }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* Main Content Layout */
         .container {
-            max-width: 1100px;
-            margin: 3.5rem auto;
-            padding: 0 2rem;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         .page-title {
-            font-family: var(--font-heading);
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
+            margin-bottom: 30px;
         }
 
-        .broker-highlight {
-            font-family: var(--font-mono);
-            font-size: 1.1rem;
-            color: var(--bb-red);
+        .page-title h1 {
+            font-size: 2rem;
             font-weight: 700;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            margin-bottom: 8px;
         }
 
-        .card {
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            padding: 2.5rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-            border-top: 4px solid var(--bb-red);
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 800px;
         }
 
-        .spec-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+        /* Telemetry Section */
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
         }
 
-        .spec-list li {
-            position: relative;
-            padding-left: 1.8rem;
+        .widget-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .widget-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
             color: var(--text-main);
-            font-size: 1rem;
+            border-left: 3px solid var(--accent-green);
+            padding-left: 10px;
+        }
+
+        .iframe-container {
+            width: 100%;
+            min-height: 450px;
+            border: none;
+            background: transparent;
+        }
+
+        /* Socials Bar */
+        .socials-bar {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .socials-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+        .socials-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .socials-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Footer Disclaimer */
+        footer {
+            background: #07090d;
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            border-top: 1px solid var(--border-color);
             line-height: 1.5;
         }
 
-        .spec-list li::before {
-            content: "■";
-            position: absolute;
-            left: 0;
-            color: var(--bb-red);
-            font-size: 0.8rem;
-            top: 2px;
+        footer p {
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        .banner-wrap {
-            text-align: center;
-            margin: 3rem 0;
-            padding: 1.5rem;
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 3rem 2rem;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            background: #040508;
-        }
-
-        .disclaimer {
-            font-size: 0.75rem;
-            color: #64748B;
-            margin-top: 1.5rem;
-            max-width: 950px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        @media (max-width: 900px) {
-            .nav-container {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 1rem 1.25rem;
-                gap: 1.2rem;
-            }
-            .brand-logo img {
-                width: 70px;
-                height: 70px;
-            }
-            .nav-wrapper {
-                width: 100%;
-                max-width: 100%;
-            }
-            .page-title { font-size: 2rem; }
-            .disclaimer { text-align: left; }
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .nav-container nav { display: none; }
+            .page-title h1 { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Luxury Header -->
     <header>
+        <div class="logo-container">
+            <a href="index.html">TraderPro<span>DXB</span></a>
+        </div>
         <div class="nav-container">
-            <!-- Top-Left Branding Element -->
-            <a href="index.html" class="brand-logo">
-                <img src="https://raw.githubusercontent.com/traderprodxb/traderprodxb.github.io/b8e68974a326e5673d9a624586270521728f986d/grok_image_x4tfufj.jpg" alt="TraderProDXB Logo">
-                <div class="brand-text">
-                    <span class="brand-title">TraderPro<span>DXB</span></span>
-                    <span class="brand-subtitle">Systemic Trading Hub</span>
-                </div>
-            </a>
-            
-            <!-- Top-Right Scrollable Pill Navigation -->
-            <div class="nav-wrapper" id="navWrapper">
-                <button class="nav-arrow left" id="scrollLeft" aria-label="Scroll Left">&#10094;</button>
-                <nav id="navContainer">
-                    <a href="index.html">Home</a>
-                    <a href="infrastructure.html" class="active">Infrastructure</a>
-                    <a href="journey.html">Journey</a>
-                    <a href="track-record.html">Track Record</a>
-                    <a href="positionsize.html">Position Size</a>
-                    <a href="faq.html">FAQ</a>
-                </nav>
-                <button class="nav-arrow right" id="scrollRight" aria-label="Scroll Right">&#10095;</button>
-            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="track-record.html" class="active">Track Record</a>
+                <a href="system.html">Compounding System</a>
+                <a href="calculator.html">Calculator</a>
+            </nav>
+            <a href="https://www.blackbull.com" target="_blank" class="broker-cta">BlackBull Markets</a>
         </div>
     </header>
 
-    <div class="container">
-        <h1 class="page-title">Broker Infrastructure</h1>
-        <div class="broker-highlight">Execution Broker: BlackBull Markets</div>
-
-        <div class="card">
-            <ul class="spec-list">
-                <li>Multi-asset broker with ECN/STP routing</li>
-                <li>No dealing-desk intervention</li>
-                <li>Competitive spreads and transparent pricing</li>
-                <li>Sufficient leverage for the system’s instruments</li>
-                <li>Full MetaTrader 5 support</li>
-                <li>Reliable fill quality for precise stops and targets</li>
-                <li>Segregated funds and negative-balance protection</li>
-                <li>Public independent ratings available</li>
-                <li>Supports the exact contract sizes required by the model</li>
-                <li>Affiliate relationship exists; commissions do not alter rules</li>
-                <li>Chosen solely because it allows the calculated sizes and risk parameters to be executed cleanly.</li>
-            </ul>
-        </div>
-
-        <div class="banner-wrap">
-            <a href="https://go.blackbull.com/visit/?bta=43394&nci=8017" Target="_Top"><img border="0" src="https://blackbullmarkets.ck-cdn.com/tn/serve/?cid=573597" width="970" height="250" style="max-width:100%; height:auto;" alt="BlackBull Infrastructure"></a>
+    <!-- Ticker Tape (8 Tracked Instruments) -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item">USTEX: <span class="positive">29,700.6</span></div>
+            <div class="ticker-item">GOLD: <span class="positive">4,341.44</span></div>
+            <div class="ticker-item">WTI CRUDE: <span class="negative">77.46</span></div>
+            <div class="ticker-item">EURUSD: <span class="positive">1.1557</span></div>
+            <div class="ticker-item">USDJPY: <span class="negative">157.79</span></div>
+            <div class="ticker-item">TESLA: <span class="positive">328.43</span></div>
+            <div class="ticker-item">BITCOIN: <span class="positive">65,077.0</span></div>
+            <div class="ticker-item">ETHEREUM: <span class="positive">1,921.91</span></div>
+            <!-- Duplicate loop for continuous animation fluidity -->
+            <div class="ticker-item">USTEX: <span class="positive">29,700.6</span></div>
+            <div class="ticker-item">GOLD: <span class="positive">4,341.44</span></div>
+            <div class="ticker-item">WTI CRUDE: <span class="negative">77.46</span></div>
+            <div class="ticker-item">EURUSD: <span class="positive">1.1557</span></div>
+            <div class="ticker-item">USDJPY: <span class="negative">157.79</span></div>
+            <div class="ticker-item">TESLA: <span class="positive">328.43</span></div>
+            <div class="ticker-item">BITCOIN: <span class="positive">65,077.0</span></div>
+            <div class="ticker-item">ETHEREUM: <span class="positive">1,921.91</span></div>
         </div>
     </div>
 
+    <!-- Main Section -->
+    <div class="container">
+        <div class="page-title">
+            <h1>Live Audited Telemetry</h1>
+            <p>Real-time performance metrics streamed directly via secure server authentication from active execution parameters targeting disciplined systemic compounding through BlackBull Markets.</p>
+        </div>
+
+        <div class="telemetry-grid">
+            <!-- FX Blue Live Account Telemetry Widget -->
+            <div class="widget-card">
+                <h3>BlackBull Markets Live Execution Stream (TraderProDXB4M)</h3>
+                <iframe class="iframe-container" src="https://www.fxblue.com/widgets/summary.aspx?id=TraderProDXB4M"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Contacts Bar -->
+    <div class="socials-bar">
+        <div class="socials-links">
+            <a href="https://t.me/traderprodxb" target="_blank">Telegram</a>
+            <a href="https://x.com/traderprodxb" target="_blank">X (Twitter)</a>
+            <a href="https://instagram.com/traderprodxb" target="_blank">Instagram</a>
+            <a href="https://github.com/traderprodxb" target="_blank">GitHub</a>
+        </div>
+    </div>
+
+    <!-- Risk Disclaimer Footer -->
     <footer>
-        <p>&copy; 2026 TraderProDXB. All Rights Reserved. Partnered with BlackBull Markets.</p>
-        <p class="disclaimer">
-            <strong>Financial & Risk Disclosure:</strong> Trading foreign exchange (Forex), contracts for difference (CFDs), and other leveraged financial derivatives carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you, and losses can exceed your initial deposits. Before deciding to trade CFDs or any other financial instrument, you should carefully consider your investment objectives, level of experience, and risk appetite. Content provided on TraderProDXB is for educational and informational purposes only and does not constitute financial, investment, or trading advice. Past performance is not indicative of future results.
-        </p>
+        <p><strong>Risk Disclosure:</strong> Trading financial instruments, foreign exchange, and cryptocurrencies carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite.</p>
     </footer>
 
-    <!-- Interactive Navigation Scripts -->
-    <script>
-        const nav = document.getElementById('navContainer');
-        const navWrapper = document.getElementById('navWrapper');
-        const btnLeft = document.getElementById('scrollLeft');
-        const btnRight = document.getElementById('scrollRight');
-
-        function updateNavState() {
-            if (!nav) return;
-            const scrollLeft = nav.scrollLeft;
-            const maxScroll = nav.scrollWidth - nav.clientWidth;
-
-            if (nav.scrollWidth > nav.clientWidth) {
-                if (scrollLeft > 5) {
-                    navWrapper.classList.add('can-scroll-left');
-                } else {
-                    navWrapper.classList.remove('can-scroll-left');
-                }
-
-                if (scrollLeft < maxScroll - 5) {
-                    navWrapper.classList.add('can-scroll-right');
-                } else {
-                    navWrapper.classList.remove('can-scroll-right');
-                }
-            } else {
-                navWrapper.classList.remove('can-scroll-left', 'can-scroll-right');
-            }
-        }
-
-        function centerActiveButton() {
-            const activeBtn = nav.querySelector('a.active');
-            if (activeBtn) {
-                const navWidth = nav.clientWidth;
-                const activeLeft = activeBtn.offsetLeft;
-                const activeWidth = activeBtn.clientWidth;
-
-                const targetScroll = activeLeft - (navWidth / 2) + (activeWidth / 2);
-                
-                nav.scrollTo({
-                    left: targetScroll,
-                    behavior: 'smooth'
-                });
-            }
-            setTimeout(updateNavState, 300);
-        }
-
-        btnLeft.addEventListener('click', () => {
-            nav.scrollBy({ left: -200, behavior: 'smooth' });
-        });
-
-        btnRight.addEventListener('click', () => {
-            nav.scrollBy({ left: 200, behavior: 'smooth' });
-        });
-
-        nav.addEventListener('scroll', updateNavState);
-        window.addEventListener('resize', () => {
-            centerActiveButton();
-            updateNavState();
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            centerActiveButton();
-        });
-    </script>
 </body>
 </html>
