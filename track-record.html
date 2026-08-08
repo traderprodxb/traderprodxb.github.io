@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB Track Record - Live verified execution metrics and automated publication status via FX Blue.">
-    <title>Track Record | TraderProDXB</title>
+    <meta name="description" content="TraderProDXB Infrastructure - Institutional-grade execution environment powered by BlackBull Markets.">
+    <title>Infrastructure | TraderProDXB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -251,7 +251,7 @@
             margin-bottom: 0.5rem;
         }
 
-        .publisher-highlight {
+        .broker-highlight {
             font-family: var(--font-mono);
             font-size: 1.1rem;
             color: var(--bb-red);
@@ -270,22 +270,14 @@
             border-top: 4px solid var(--bb-red);
         }
 
-        .card h2 {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: var(--text-main);
-        }
-
-        .track-list {
+        .spec-list {
             list-style: none;
             display: flex;
             flex-direction: column;
             gap: 1rem;
         }
 
-        .track-list li {
+        .spec-list li {
             position: relative;
             padding-left: 1.8rem;
             color: var(--text-main);
@@ -293,18 +285,13 @@
             line-height: 1.5;
         }
 
-        .track-list li::before {
+        .spec-list li::before {
             content: "■";
             position: absolute;
             left: 0;
             color: var(--bb-red);
             font-size: 0.8rem;
             top: 2px;
-        }
-
-        .track-list li strong {
-            color: var(--bb-red);
-            font-family: var(--font-mono);
         }
 
         .banner-wrap {
@@ -377,9 +364,9 @@
                 <button class="nav-arrow left" id="scrollLeft" aria-label="Scroll Left">&#10094;</button>
                 <nav id="navContainer">
                     <a href="index.html">Home</a>
-                    <a href="infrastructure.html">Infrastructure</a>
+                    <a href="infrastructure.html" class="active">Infrastructure</a>
                     <a href="journey.html">Journey</a>
-                    <a href="track-record.html" class="active">Track Record</a>
+                    <a href="track-record.html">Track Record</a>
                     <a href="positionsize.html">Position Size</a>
                     <a href="faq.html">FAQ</a>
                 </nav>
@@ -389,18 +376,22 @@
     </header>
 
     <div class="container">
-        <h1 class="page-title">Verified Track Record</h1>
-        <div class="publisher-highlight">Automated Trade Publishing: FX Blue (TraderProDXB4M)</div>
+        <h1 class="page-title">Broker Infrastructure</h1>
+        <div class="broker-highlight">Execution Broker: BlackBull Markets</div>
 
         <div class="card">
-            <h2>Live Publishing Parameters</h2>
-            <ul class="track-list">
-                <li>Automated publication verified via <strong>FXBlue.com Publisher EA for MT5 v2.06</strong></li>
-                <li>Live publication stream linked to account ID: <strong>TraderProDXB4M</strong></li>
-                <li>Execution environment running continuously on BlackBull Markets live MT5 terminal</li>
-                <li>Systemic session protection active: Outside Dubai trading hours, all positions are automatically closed to eliminate weekend/overnight market exposure</li>
-                <li>Verified multi-asset execution across FX, Indices, Commodities, and Crypto instruments</li>
-                <li>Independent analytics tracking win rate, drawdown, expectancy, and profit factor in real-time</li>
+            <ul class="spec-list">
+                <li>Multi-asset broker with ECN/STP routing</li>
+                <li>No dealing-desk intervention</li>
+                <li>Competitive spreads and transparent pricing</li>
+                <li>Sufficient leverage for the system’s instruments</li>
+                <li>Full MetaTrader 5 support</li>
+                <li>Reliable fill quality for precise stops and targets</li>
+                <li>Segregated funds and negative-balance protection</li>
+                <li>Public independent ratings available</li>
+                <li>Supports the exact contract sizes required by the model</li>
+                <li>Affiliate relationship exists; commissions do not alter rules</li>
+                <li>Chosen solely because it allows the calculated sizes and risk parameters to be executed cleanly.</li>
             </ul>
         </div>
 
