@@ -536,6 +536,7 @@
             </div>
 
             <!-- Detailed Table Display for Selected Range -->
+            <p class="table-scroll-hint">Swipe horizontally to see all table columns.</p>
             <div class="table-scroll" id="tableContainer">
                 <table>
                     <thead>
@@ -708,7 +709,7 @@
 
                 row.innerHTML = `
                     <td>${trade.tradeNum} ${trade.tradeNum === currentTradeStep ? '<span class="live-tag">LIVE</span>' : ''}</td>
-                    <td style="color: #E2E8F0; font-weight: 700;">Maj ${trade.majorStage} | Min ${trade.miniStage} (Step ${trade.microStep}/5)</td>
+                    <td style="color: var(--text-main); font-weight: 700;">Maj ${trade.majorStage} | Min ${trade.miniStage} (Step ${trade.microStep}/5)</td>
                     <td>$${trade.startBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                     <td style="color: var(--bb-green);">$${trade.targetBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                     <td style="color: var(--bb-red);">$${trade.lossBoundary.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>

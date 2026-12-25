@@ -31,7 +31,7 @@ if (tickerContainer) {
             { proName: 'NASDAQ:TSLA', title: 'TSLA' }
         ],
         showSymbolLogo: false,
-        colorTheme: 'dark',
+        colorTheme: 'light',
         isTransparent: true,
         displayMode: 'adaptive',
         locale: 'en'
