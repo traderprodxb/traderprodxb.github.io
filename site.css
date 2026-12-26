@@ -311,12 +311,10 @@ select {
 }
 
 .stat-card .value.green,
-.recommendation-box h2,
-.pos-up {
+.recommendation-box h2 {
     color: var(--bb-green) !important;
 }
 
-.neg-down,
 .warning-text,
 .recommendation-box.error-state h2 {
     color: var(--bb-red) !important;
@@ -387,31 +385,6 @@ select {
     .widget-glossary-side {
         height: auto;
     }
-}
-
-#live-ticker-container {
-    display: none;
-    min-height: 52px;
-    padding: 0;
-    background: var(--bb-card);
-    border-bottom-color: var(--border);
-    overflow: visible;
-}
-
-.tradingview-widget-container {
-    width: 100%;
-    min-height: 52px;
-}
-
-.tradingview-widget-container__widget {
-    height: 46px;
-}
-
-.market-data-note {
-    padding: 0 1rem 0.4rem;
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    text-align: center;
 }
 
 .content-card,
@@ -588,7 +561,4 @@ select:focus-visible {
         padding: 2rem 1rem;
     }
 
-    .market-data-note {
-        font-size: 0.68rem;
-    }
 }

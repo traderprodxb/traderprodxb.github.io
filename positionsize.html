@@ -71,17 +71,6 @@
             filter: brightness(1.1);
         }
 
-        /* Continuous Loop Marquee Ticker Tape */
-        #live-ticker-container { width: 100%; background-color: #04060A; border-bottom: 1px solid var(--border); padding: 7px 0; overflow: hidden; position: relative; }
-        .ticker-marquee { display: flex; width: max-content; animation: ticker-scroll 32s linear infinite; }
-        .ticker-marquee:hover { animation-play-state: paused; }
-        @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .ticker-group { display: flex; align-items: center; gap: 12px; padding-right: 12px; }
-        .ticker-item { font-family: var(--font-mono); font-size: 0.75rem; background: var(--bb-card); padding: 4px 12px; border-radius: 6px; border: 1px solid var(--border); display: flex; gap: 8px; white-space: nowrap; }
-        .closed-badge { font-size: 0.6rem; background: rgba(148, 163, 184, 0.15); color: #94a3b8; padding: 1px 5px; border-radius: 3px; font-weight: 600; }
-        .pos-up { color: var(--bb-green) !important; }
-        .neg-down { color: var(--bb-red) !important; }
-
         /* Main Container & Cards */
         .container { max-width: 800px; margin: 3rem auto; padding: 0 2rem; }
 
@@ -289,8 +278,7 @@
             .results-grid { grid-template-columns: 1fr; }
         }
     </style>
-    <link rel="stylesheet" href="site.css?v=beige">
-    <script src="ticker.js" defer></script>
+    <link rel="stylesheet" href="site.css?v=clean">
 </head>
 <body>
     <header>
@@ -319,9 +307,6 @@
             </div>
         </div>
     </header>
-
-    <!-- Infinite Continuous Marquee Ticker -->
-    <div id="live-ticker-container"></div>
 
     <main class="container">
         <!-- Calculator Section -->
@@ -396,7 +381,7 @@
         </div>
     </footer>
 
-    <!-- Scripts: Marquee Duplication & Calculator Engine -->
+    <!-- Calculator Engine -->
     <script>
         // Complete TCS 140-Trade Sequence Array (Ascending Order)
         const TCS_TRADES = [
