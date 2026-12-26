@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB - Solo Trader Documentary. Systematic Freedom through structured discipline, consistent execution, and continuous self-accountability.">
+    <meta name="description" content="TraderProDXB - Solo Trader Documentary. 40-session equity ladder from £40 to £4,000,000. Systematic Freedom through structured discipline, consistent execution, and continuous self-accountability.">
     <title>TraderProDXB | Solo Trader Documentary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -27,18 +27,15 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background-color: var(--bb-dark); color: var(--text-main); font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; padding-bottom: 60px; }
 
-        /* Navigation Header (25/75 Luxury Split) */
         header { background: rgba(7, 9, 14, 0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
         .nav-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2rem; gap: 2rem; }
 
-        /* 25% Left Brand Area */
         .brand-logo-wrap { flex: 0 0 25%; display: flex; flex-direction: column; align-items: flex-start; }
         .brand-logo { display: inline-block; text-decoration: none; }
         .brand-logo img { width: 95px; height: 95px; border-radius: 14px; object-fit: cover; border: 2px solid var(--bb-red); box-shadow: 0 0 20px rgba(227, 27, 35, 0.35); transition: transform 0.3s ease, box-shadow 0.3s ease; }
         .brand-logo:hover img { transform: scale(1.03); box-shadow: 0 0 28px rgba(227, 27, 35, 0.55); }
         .brand-reserved-space { height: 10px; width: 100%; }
 
-        /* 75% Right Navigation & CTA Area */
         .nav-right-wrap { flex: 0 0 75%; display: flex; justify-content: flex-end; align-items: center; gap: 1.25rem; }
         .nav-compact-wrap { display: flex; align-items: center; gap: 0.35rem; background: rgba(18, 22, 32, 0.65); border: 1px solid var(--border); padding: 6px 12px; border-radius: 40px; }
         nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -47,7 +44,6 @@
         nav a:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.05); }
         nav a.active { color: #FFF; background: var(--bb-red); font-weight: 700; box-shadow: 0 0 14px rgba(227, 27, 35, 0.4); }
 
-        /* High-Converting Broker CTA Pill */
         .cta-broker-pill {
             background: linear-gradient(135deg, #10B981 0%, #059669 100%);
             color: #000 !important;
@@ -71,7 +67,6 @@
             filter: brightness(1.1);
         }
 
-        /* Hero Section */
         .hero {
             padding: 5rem 2rem 3.5rem 2rem;
             text-align: center;
@@ -120,250 +115,5 @@
 
         .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
 
-        /* Sections Layout */
         .content-card {
             background: var(--bb-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 3rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 12px 36px rgba(0,0,0,0.4);
-        }
-
-        .card-header {
-            font-family: var(--font-heading);
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: #FFFFFF;
-            text-transform: uppercase;
-            letter-spacing: -0.5px;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--bb-red);
-        }
-
-        .manifesto-text p {
-            color: var(--text-muted);
-            font-size: 1.15rem;
-            line-height: 1.8;
-            margin-bottom: 1.2rem;
-            text-align: center;
-        }
-
-        .manifesto-text p.highlight-path { color: var(--text-main); font-weight: 600; }
-
-        .manifesto-text p.record-statement {
-            font-size: 1.2rem;
-            color: var(--text-main);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 1.2rem 0;
-            margin: 1.5rem 0;
-        }
-
-        .manifesto-text p.negation {
-            font-family: var(--font-mono);
-            color: var(--bb-red);
-            font-size: 1.05rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .manifesto-text p.core-values { color: var(--text-main); font-size: 1.25rem; font-weight: 700; }
-
-        .manifesto-text p.conclusion {
-            font-family: var(--font-heading);
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--text-main);
-            text-transform: uppercase;
-            margin-top: 1.5rem;
-            margin-bottom: 0;
-        }
-
-        .blueprint-details p { color: var(--text-main); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem; }
-
-        .system-rules {
-            list-style: none;
-            margin: 1.5rem 0 2rem 0;
-            background: rgba(7, 9, 14, 0.6);
-            border-radius: 10px;
-            padding: 1.5rem 2rem;
-            border: 1px solid var(--border);
-        }
-
-        .system-rules li {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-            padding-left: 1.8rem;
-            position: relative;
-        }
-
-        .system-rules li:last-child { margin-bottom: 0; }
-
-        .system-rules li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 10px;
-            width: 8px;
-            height: 8px;
-            background: var(--bb-red);
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(227, 27, 35, 0.8);
-        }
-
-        .highlight { color: #FFFFFF; font-weight: 700; }
-
-        .footer-note {
-            color: var(--text-muted);
-            font-style: italic;
-            border-top: 1px solid var(--border);
-            padding-top: 1.2rem;
-            margin-top: 1.5rem;
-            margin-bottom: 0 !important;
-            font-size: 0.95rem !important;
-        }
-
-        /* Banner Wrap */
-        .banner-wrap {
-            text-align: center;
-            margin: 2.5rem 0;
-            padding: 1.5rem;
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Footer */
-        footer { border-top: 1px solid var(--border); padding: 3.5rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; background: #040508; margin-top: 4rem; }
-
-        .disclaimer-box {
-            font-size: 0.75rem;
-            color: #64748B;
-            margin: 1.5rem auto 0 auto;
-            max-width: 950px;
-            line-height: 1.6;
-            text-align: justify;
-            background: rgba(18, 22, 32, 0.4);
-            border: 1px solid var(--border);
-            padding: 1.5rem;
-            border-radius: 8px;
-        }
-
-        .disclaimer-box p { margin-bottom: 0.8rem; }
-        .disclaimer-box p:last-child { margin-bottom: 0; }
-        .disclaimer-box strong { color: var(--text-main); }
-
-        @media (max-width: 900px) {
-            .nav-container { flex-direction: column; align-items: flex-start; gap: 1rem; }
-            .brand-logo-wrap { width: 100%; flex: 0 0 100%; }
-            .nav-right-wrap { width: 100%; flex: 0 0 100%; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-            .nav-compact-wrap { width: 100%; overflow-x: auto; }
-            .hero h1 { font-size: 2.2rem; }
-            .content-card { padding: 2rem 1.5rem; }
-            .system-rules { padding: 1.25rem 1rem; }
-            .disclaimer-box { text-align: left; }
-        }
-    </style>
-    <link rel="stylesheet" href="site.css?v=clean">
-</head>
-<body>
-    <header>
-        <div class="nav-container">
-            <!-- 25% Left Brand Area -->
-            <div class="brand-logo-wrap">
-                <a href="index.html" class="brand-logo">
-                    <img src="https://raw.githubusercontent.com/traderprodxb/traderprodxb.github.io/b8e68974a326e5673d9a624586270521728f986d/grok_image_x4tfufj.jpg" alt="TraderProDXB Logo">
-                </a>
-                <div class="brand-reserved-space"></div>
-            </div>
-
-            <!-- 75% Right Navigation & Isolated Broker CTA -->
-            <div class="nav-right-wrap">
-                <div class="nav-compact-wrap">
-                    <nav>
-                        <a href="index.html" class="active">Home</a>
-                        <a href="infrastructure.html">Infrastructure</a>
-                        <a href="journey.html">Journey</a>
-                        <a href="track-record.html">Track Record</a>
-                        <a href="positionsize.html">Position Size</a>
-                        <a href="faq.html">FAQ</a>
-                    </nav>
-                </div>
-                <a href="https://go.blackbull.com/visit/?bta=43394&nci=8011" target="_top" class="cta-broker-pill">Trade on BlackBull</a>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <h1>Systematic <span>Freedom</span></h1>
-        <p>Financial independence is built through structured discipline, consistent execution, and continuous self-accountability.</p>
-        <a href="https://go.blackbull.com/visit/?bta=43394&nci=8011" target="_top" class="cta-btn">Open Live Account with BlackBull</a>
-    </section>
-
-    <main class="container">
-        <!-- Section 1: Mission -->
-        <div class="content-card manifesto-text">
-            <h2 class="card-header" style="text-align: center;">Mission</h2>
-            <p>This site is a public documentary of one trader’s process.</p>
-            <p>Its primary purpose is to hold me accountable to the rules, risk parameters, and standards I have set for myself.</p>
-            <p class="highlight-path">I document the journey in real time so that I stay true to my word.</p>
-            <p class="conclusion">Everything else is secondary.</p>
-        </div>
-
-        <!-- Section 2: The Commitment -->
-        <div class="content-card manifesto-text">
-            <h2 class="card-header" style="text-align: center;">The Commitment</h2>
-            <p class="highlight-path">One path leads to quiet compounding and long-term capital.</p>
-            <p>The other leads to blown accounts and public failure.</p>
-            
-            <p class="record-statement">This site is the live public record of one trader who chose the first path after living both.</p>
-            
-            <p class="negation">No signals. No courses. No managed money.</p>
-            <p class="core-values">Only rules, execution, and external accountability.</p>
-        </div>
-
-        <!-- Section 3: System Mechanics -->
-        <div class="content-card blueprint-details">
-            <h2 class="card-header">System Mechanics</h2>
-            <p>This is a mechanical day-trading system built around one permanent baseline ($400) and four successive 10× stages.</p>
-            
-            <ul class="system-rules">
-                <li>Risk and reward are locked near <span class="highlight">6%</span> of current equity.</li>
-                <li>Only <span class="highlight">one position</span> is allowed at a time.</li>
-                <li><span class="highlight">Five winning micro-steps</span> complete one mini-stage.</li>
-                <li><span class="highlight">Seven mini-stages</span> complete one major stage.</li>
-            </ul>
-
-            <p>Position size is derived from fixed dollar-distance targets so every instrument produces the same equity percentage. High-volatility conditions force size reduction or abstinence. Mondays and Fridays are excluded; weekends are used for crypto.</p>
-            
-            <p class="footer-note">Detailed calculations and infrastructure live on their dedicated pages. This page states the core rules and execution parameters.</p>
-        </div>
-
-        <!-- BlackBull Partner Banner -->
-        <div class="banner-wrap">
-            <a href="https://go.blackbull.com/visit/?bta=43394&nci=8011" target="_top">
-                <img border="0" src="https://blackbullmarkets.ck-cdn.com/tn/serve/?cid=573600" width="1200" height="630" style="max-width:100%; height:auto;" alt="BlackBull Partner">
-            </a>
-        </div>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 TraderProDXB. All Rights Reserved. Partnered with BlackBull Markets.</p>
-        
-        <div class="disclaimer-box">
-            <p><strong>High-Risk Investment Warning:</strong> Trading Foreign Exchange (Forex), Contracts for Difference (CFDs), digital assets, and other leveraged financial derivatives involves a high level of risk and may not be suitable for all investors. Leverage can work against you as well as for you, potentially leading to the substantial loss of your invested capital. You should never invest money that you cannot afford to lose. Before deciding to trade, ensure you fully understand the risks involved, take into account your investment objectives, level of experience, and risk appetite, and seek independent financial advice if necessary.</p>
-
-            <p><strong>No Financial Advice or Solicitation:</strong> The content provided on TraderProDXB is strictly for informational, educational, and personal journal tracking purposes only. Nothing contained on this site constitutes investment, legal, tax, or financial advice, nor is it a recommendation, endorsement, or solicitation to buy or sell any security, currency, derivative, or financial product. TraderProDXB does not operate as a financial broker, dealer, investment advisor, or asset manager.</p>
-
-            <p><strong>Performance Disclaimer:</strong> Any historical trade logs, system calculations, or performance metrics displayed represent individual execution logs and are not indicative of future results. No representation or guarantee is made that any trading system, strategy, or account will or is likely to achieve profits or losses similar to those discussed on this website.</p>
-        </div>
-    </footer>
-
-</body>
-</html>
