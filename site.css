@@ -1,14 +1,15 @@
 :root {
-    --bb-dark: #f4f7fb;
-    --bb-card: #ffffff;
-    --bb-card-hover: #f1f5f9;
-    --bb-red: #b42332;
-    --bb-red-hover: #941d29;
-    --bb-green: #18723b;
-    --border: #d7dee8;
-    --text-main: #172033;
-    --text-muted: #475569;
+    --bb-dark: #f3ecdf;
+    --bb-card: #fffaf1;
+    --bb-card-hover: #f7f0e5;
+    --bb-red: #a85f48;
+    --bb-red-hover: #8f4e3b;
+    --bb-green: #58745f;
+    --border: #e2d6c5;
+    --text-main: #342f2a;
+    --text-muted: #6e655b;
 }
+
 body,
 header,
 footer {
@@ -16,8 +17,13 @@ footer {
     color: var(--text-main);
 }
 
+body {
+    background-image: none;
+}
+
 header {
-    background-color: rgba(255, 255, 255, 0.97);
+    background-color: rgba(255, 250, 241, 0.97);
+    border-bottom-color: var(--border);
 }
 
 .nav-compact-wrap,
@@ -26,18 +32,26 @@ header {
 .table-scroll,
 .widget-glossary-side,
 .disclaimer-box {
-    background-color: #ffffff;
+    background-color: var(--bb-card);
 }
 
 .social-contacts-bar,
 .matrix-btn,
 .result-card,
 .widget-iframe-container {
-    background-color: #f1f5f9;
+    background-color: #eee5d7;
 }
 
 .nav-compact-wrap {
     border-color: var(--border);
+}
+
+.brand-logo img {
+    box-shadow: 0 3px 12px rgba(76, 57, 40, 0.12);
+}
+
+.brand-logo:hover img {
+    box-shadow: 0 5px 16px rgba(76, 57, 40, 0.18);
 }
 
 @media (min-width: 901px) {
@@ -58,7 +72,33 @@ header {
 
 nav a:hover {
     color: var(--text-main);
-    background-color: #e8eef5;
+    background-color: #eee5d7;
+}
+
+nav a.active {
+    color: #ffffff;
+    background-color: var(--bb-red);
+    box-shadow: none;
+}
+
+.cta-broker-pill {
+    color: #ffffff !important;
+    background: var(--bb-green) !important;
+    box-shadow: 0 3px 10px rgba(56, 82, 63, 0.16);
+}
+
+.cta-broker-pill:hover {
+    box-shadow: 0 5px 14px rgba(56, 82, 63, 0.22);
+}
+
+.cta-btn,
+.btn-calculate {
+    box-shadow: 0 3px 10px rgba(94, 57, 43, 0.14);
+}
+
+.cta-btn:hover,
+.btn-calculate:hover {
+    box-shadow: 0 5px 14px rgba(94, 57, 43, 0.2);
 }
 
 .card:hover {
@@ -68,50 +108,97 @@ nav a:hover {
 
 .social-chip:hover {
     color: var(--bb-red);
-    background-color: #fff1f2;
+    background-color: #f2e8dc;
 }
 
 .spec-list li {
-    background-color: #f8fafc;
+    background-color: #f8f2e8;
 }
 
 .spec-list li:hover {
-    background-color: #e8eef5;
+    background-color: #eee5d7;
 }
 
 .btn-win:hover {
     color: #ffffff;
 }
 
-.card h3,
+.hero {
+    background: linear-gradient(180deg, #fffaf1 0%, var(--bb-dark) 100%);
+}
+
+.content-card,
+.card,
+.telemetry-row-card,
+.provider-info-card,
+.stat-card,
+.result-card,
+.banner-wrap,
+.disclaimer-box {
+    box-shadow: 0 6px 20px rgba(76, 57, 40, 0.06);
+}
+
+.content-card,
+.card,
+.telemetry-row-card,
+.provider-info-card,
+.stat-card,
+.banner-wrap {
+    border-color: var(--border);
+}
+
+.content-card,
+.telemetry-row-card,
+.provider-info-card,
+.stat-card,
+.card,
+.banner-wrap,
+.disclaimer-box {
+    background-color: var(--bb-card);
+}
+
+.content-card .card-header,
 .card-header,
 .card-title,
+.card h3,
 .matrix-btn,
 .matrix-btn h4,
 .stat-card .value,
-.highlight {
+.highlight,
+.hero h1,
+.page-header h1,
+.page-title {
     color: var(--text-main);
+}
+
+.hero p,
+.manifesto-text p,
+.blueprint-details p,
+.system-rules li,
+.footer-note,
+.page-desc,
+.glossary-def,
+.provider-info-card p,
+.card p,
+.disclaimer,
+.disclaimer-box {
+    color: var(--text-muted);
 }
 
 .disclaimer,
 .disclaimer-box {
-    color: #475569 !important;
+    color: var(--text-muted) !important;
 }
 
-.telemetry-row-card,
-.provider-info-card,
-.stat-card,
-.content-card,
-.card,
-.banner-wrap {
-    background-color: #ffffff;
-    border-color: var(--border);
+.disclaimer-box strong,
+.highlight {
+    color: var(--text-main);
 }
 
 .telemetry-row-card {
     min-width: 0;
     grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
-    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+    box-shadow: 0 6px 20px rgba(76, 57, 40, 0.06);
 }
 
 .widget-main-wrap {
@@ -132,9 +219,107 @@ nav a:hover {
 }
 
 .verified-badge {
-    background: #dcfce7;
-    border-color: #86efac;
-    color: #166534;
+    background: #e8eee5;
+    border-color: #cbd8c8;
+    color: #46604d;
+}
+
+.step-controller,
+.matrix-btn,
+.table-scroll,
+.widget-glossary-side,
+.disclaimer-box,
+.result-card,
+.widget-iframe-container,
+.system-rules {
+    border-color: var(--border);
+}
+
+.matrix-btn {
+    color: var(--text-main);
+}
+
+.matrix-btn:hover {
+    background-color: #eee5d7;
+    box-shadow: 0 4px 14px rgba(76, 57, 40, 0.08);
+}
+
+.matrix-btn.active {
+    background-color: #e8eee5;
+    border-color: #bac9b8;
+}
+
+.btn-win {
+    background-color: #e8eee5;
+    border-color: #91a78f;
+    color: #46604d;
+}
+
+.btn-loss {
+    background-color: #f4e6dc;
+    border-color: #c9957c;
+    color: #8f4e3b;
+}
+
+.recommendation-box {
+    background-color: #e8eee5;
+    border-color: #cbd8c8;
+}
+
+.recommendation-box.error-state {
+    background-color: #f4e6dc;
+    border-color: #dfc0ad;
+}
+
+input[type="number"],
+select {
+    color: var(--text-main);
+    background-color: #fffdf8;
+    border-color: var(--border);
+}
+
+.table-scroll th {
+    background-color: #eee5d7;
+    color: #554c42;
+}
+
+.table-scroll td {
+    border-bottom-color: #e8dfd2;
+}
+
+.table-scroll tr:nth-child(even):not(.active-step) {
+    background-color: #faf6ee;
+}
+
+.table-scroll tr.completed {
+    background-color: #f2ede4;
+    color: #766c61;
+}
+
+.table-scroll tr.completed td {
+    color: #766c61 !important;
+}
+
+.table-scroll tr.active-step,
+.table-scroll tr.active-step td {
+    background-color: #e8eee5 !important;
+    color: #405b47 !important;
+}
+
+.table-scroll .live-tag {
+    background-color: var(--bb-green);
+}
+
+.stat-card .value.green,
+.recommendation-box h2,
+.pos-up {
+    color: var(--bb-green) !important;
+}
+
+.neg-down,
+.warning-text,
+.recommendation-box.error-state h2 {
+    color: var(--bb-red) !important;
 }
 
 .table-scroll {
@@ -208,7 +393,7 @@ nav a:hover {
     display: none;
     min-height: 52px;
     padding: 0;
-    background: #ffffff;
+    background: var(--bb-card);
     border-bottom-color: var(--border);
     overflow: visible;
 }
@@ -251,8 +436,8 @@ select:focus-visible {
 }
 
 ::selection {
-    color: #172033;
-    background: #bae6fd;
+    color: var(--text-main);
+    background: #dfc8ae;
 }
 
 @media (min-width: 901px) and (max-width: 1100px) {
