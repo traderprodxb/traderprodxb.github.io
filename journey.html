@@ -382,8 +382,43 @@
         .stat-card .value.green { color: var(--bb-green); }
 
         .stat-card .value.negative { color: var(--bb-red); }
-
         .journey-progress-card { padding: clamp(1.5rem, 4vw, 3rem); }
+        .account-breakdown { padding: 1.5rem; }
+        .account-breakdown h2 {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            text-align: center;
+        }
+        .account-breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+        .account-breakdown-item {
+            min-width: 0;
+            padding: 1rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #f7f0e5;
+            text-align: center;
+        }
+        .account-breakdown-item h3 {
+            margin-bottom: 0.4rem;
+            color: #655d52;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+        }
+        .account-breakdown-item .value {
+            color: #342f2a;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .account-breakdown-item .value.green { color: #356c4c; }
+        .account-breakdown-item .value.negative { color: #a13f34; }
         .journey-progress-heading { text-align: center; margin-bottom: 2.5rem; }
         .journey-progress-heading h2 {
             font-family: var(--font-heading);
@@ -404,8 +439,17 @@
             inset: 0 auto 0 0;
             width: var(--journey-progress, 0%);
             border-radius: inherit;
-            background: linear-gradient(90deg, #a85f48, #58745f);
+            background: linear-gradient(90deg, #b85c49 0%, #a85f48 50%, #58745f 100%);
             transition: width 0.6s ease;
+        }
+        .journey-break-even-line {
+            position: absolute;
+            left: 50%;
+            top: -0.8rem;
+            bottom: -0.8rem;
+            width: 2px;
+            background: #342f2a;
+            z-index: 2;
         }
         .journey-progress-dots {
             position: absolute;
@@ -427,7 +471,7 @@
             width: 19px;
             height: 19px;
             margin: -3px;
-            background: #a85f48;
+            background: var(--marker-color, #a85f48);
             box-shadow: 0 0 0 4px rgba(168, 95, 72, 0.2);
         }
         .journey-progress-marker {
@@ -438,7 +482,7 @@
             white-space: nowrap;
             padding: 0.45rem 0.75rem;
             border-radius: 999px;
-            background: var(--text-main);
+            background: var(--marker-color, var(--text-main));
             color: #fff;
             font-family: var(--font-mono);
             font-size: 0.8rem;
@@ -451,7 +495,7 @@
             top: 100%;
             left: 50%;
             border: 6px solid transparent;
-            border-top-color: var(--text-main);
+            border-top-color: var(--marker-color, var(--text-main));
             transform: translateX(-50%);
         }
         .journey-progress-labels {
@@ -568,7 +612,7 @@
 
     <section class="page-header">
         <h1>Compounding <span>Journey</span></h1>
-        <p>A live view of the account’s progress from £40 toward £4,000,000, based on completed trades reported by FX Blue.</p>
+        <p>A live view of net trading gains from the original £40 capital toward £4,000,000. Losses, break-even, and open-trade equity are shown separately.</p>
     </section>
 
     <main class="container">
@@ -578,8 +622,16 @@
                 <div class="value">£40.00</div>
             </div>
             <div class="stat-card">
-                <h3>Current Account Balance</h3>
+                <h3>Current Balance</h3>
                 <div class="value" id="stat-current-balance" aria-live="polite">—</div>
+            </div>
+            <div class="stat-card">
+                <h3>Live Account Equity</h3>
+                <div class="value" id="stat-current-equity" aria-live="polite">—</div>
+            </div>
+            <div class="stat-card">
+                <h3>Net P/L vs £40 Start</h3>
+                <div class="value" id="stat-net-pnl" aria-live="polite">—</div>
             </div>
             <div class="stat-card">
                 <h3>Today’s Change (UTC)</h3>
@@ -590,36 +642,64 @@
                 <div class="value" id="stat-growth" aria-live="polite">—</div>
             </div>
             <div class="stat-card">
-                <h3>Still Needed to Target</h3>
+                <h3>Return Needed for £4M Gain</h3>
                 <div class="value" id="stat-needed" aria-live="polite">—</div>
             </div>
         </div>
 
+        <section class="content-card account-breakdown" aria-labelledby="account-breakdown-title">
+            <h2 id="account-breakdown-title">Deposits, Withdrawals & Trade Results</h2>
+            <div class="account-breakdown-grid">
+                <div class="account-breakdown-item">
+                    <h3>Total Deposits</h3>
+                    <div class="value" id="stat-deposits">—</div>
+                </div>
+                <div class="account-breakdown-item">
+                    <h3>Total Withdrawals</h3>
+                    <div class="value" id="stat-withdrawals">—</div>
+                </div>
+                <div class="account-breakdown-item">
+                    <h3>Realized Gains (Net)</h3>
+                    <div class="value green" id="stat-realized-gains">—</div>
+                </div>
+                <div class="account-breakdown-item">
+                    <h3>Realized Losses (Net)</h3>
+                    <div class="value negative" id="stat-realized-losses">—</div>
+                </div>
+                <div class="account-breakdown-item">
+                    <h3>Open-Trade P/L</h3>
+                    <div class="value" id="stat-floating-pnl">—</div>
+                </div>
+            </div>
+        </section>
+
         <section class="content-card journey-progress-card" aria-labelledby="journey-progress-title">
             <div class="journey-progress-heading">
-                <h2 id="journey-progress-title">Your £40 → £4,000,000 Journey</h2>
-                <p>The marker follows the FX Blue balance. Dots use a logarithmic scale so the full £40-to-£4m journey stays visible.</p>
+                <h2 id="journey-progress-title">Your £4,000,000 Net-Gain Goal</h2>
+                <p>The marker follows signed P/L from live FX Blue equity, including open positions. The symmetric log scale shows losses through break-even and onward to the gain target.</p>
             </div>
             <div
                 class="journey-progress-track"
                 id="journey-progress-track"
                 role="progressbar"
-                aria-label="Logarithmic progress from £40 to £4,000,000"
+                aria-label="Net profit and loss progress from losses through break-even to £4,000,000 in gains"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="0"
                 aria-valuetext="Waiting for FX Blue data"
             >
                 <div class="journey-progress-fill"></div>
+                <div class="journey-break-even-line" aria-hidden="true"></div>
                 <div class="journey-progress-dots" id="journey-progress-dots" aria-hidden="true"></div>
                 <div class="journey-progress-marker" id="journey-progress-marker">Waiting for data</div>
             </div>
             <div class="journey-progress-labels">
-                <span>START · £40</span>
-                <span>GOAL · £4,000,000</span>
+                <span>LOSS</span>
+                <span>BREAK-EVEN · £0 P/L</span>
+                <span>GOAL · £4M GAINS</span>
             </div>
-            <p class="journey-progress-summary" id="journey-progress-summary">Waiting for the first verified FX Blue snapshot.</p>
-            <p class="journey-data-status" id="journey-data-status" role="status" aria-live="polite">FX Blue sync runs hourly. Daily change uses realized trade results for the UTC day.</p>
+            <p class="journey-progress-summary" id="journey-progress-summary">Waiting for the first verified FX Blue equity snapshot.</p>
+            <p class="journey-data-status" id="journey-data-status" role="status" aria-live="polite">FX Blue sync runs hourly. Net P/L includes open positions; daily change uses realized trade results for the UTC day.</p>
         </section>
 
         <div class="banner-wrap">
@@ -651,7 +731,7 @@
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
-        const targetBalance = 4000000;
+        const targetProfit = 4000000;
         const dotCount = 21;
 
         function renderDots(progress) {
@@ -676,9 +756,17 @@
             if (
                 metrics.currency !== "GBP" ||
                 !Number.isFinite(metrics.currentBalance) ||
+                !Number.isFinite(metrics.currentEquity) ||
+                !Number.isFinite(metrics.netPnl) ||
+                !Number.isFinite(metrics.floatingPnl) ||
+                !Number.isFinite(metrics.totalDeposits) ||
+                !Number.isFinite(metrics.totalWithdrawals) ||
+                !Number.isFinite(metrics.realizedGains) ||
+                !Number.isFinite(metrics.realizedLosses) ||
+                !Number.isFinite(metrics.gainNeeded) ||
                 !Number.isFinite(metrics.dailyNet) ||
                 !Number.isFinite(metrics.growthPercent) ||
-                !Number.isFinite(metrics.logProgressPercent) ||
+                !Number.isFinite(metrics.journeyProgressPercent) ||
                 !(metrics.dailyPercent === null || Number.isFinite(metrics.dailyPercent)) ||
                 !(metrics.neededPercent === null || Number.isFinite(metrics.neededPercent))
             ) {
@@ -686,12 +774,26 @@
             }
 
             const currentBalance = metrics.currentBalance;
+            const currentEquity = metrics.currentEquity;
             const dailyChange = document.getElementById("stat-daily-change");
-            const progress = Math.max(0, Math.min(100, metrics.logProgressPercent));
+            const progress = Math.max(0, Math.min(100, metrics.journeyProgressPercent));
             const marker = document.getElementById("journey-progress-marker");
             const track = document.getElementById("journey-progress-track");
 
             document.getElementById("stat-current-balance").textContent = currencyFormat.format(currentBalance);
+            document.getElementById("stat-current-equity").textContent = currencyFormat.format(currentEquity);
+            document.getElementById("stat-deposits").textContent = currencyFormat.format(metrics.totalDeposits);
+            document.getElementById("stat-withdrawals").textContent = currencyFormat.format(metrics.totalWithdrawals);
+            document.getElementById("stat-realized-gains").textContent = currencyFormat.format(metrics.realizedGains);
+            document.getElementById("stat-realized-losses").textContent = currencyFormat.format(-metrics.realizedLosses);
+            const floatingPnl = document.getElementById("stat-floating-pnl");
+            floatingPnl.textContent = `${metrics.floatingPnl > 0 ? "+" : ""}${currencyFormat.format(metrics.floatingPnl)}`;
+            floatingPnl.classList.toggle("green", metrics.floatingPnl > 0);
+            floatingPnl.classList.toggle("negative", metrics.floatingPnl < 0);
+            const netPnl = document.getElementById("stat-net-pnl");
+            netPnl.textContent = `${metrics.netPnl > 0 ? "+" : ""}${currencyFormat.format(metrics.netPnl)}`;
+            netPnl.classList.toggle("green", metrics.netPnl > 0);
+            netPnl.classList.toggle("negative", metrics.netPnl < 0);
             dailyChange.textContent = metrics.dailyPercent === null
                 ? `${currencyFormat.format(metrics.dailyNet)} · % unavailable`
                 : `${metrics.dailyNet > 0 ? "+" : ""}${currencyFormat.format(metrics.dailyNet)} (${metrics.dailyPercent > 0 ? "+" : ""}${percentFormat.format(metrics.dailyPercent)}%)`;
@@ -708,14 +810,15 @@
             track.style.setProperty("--journey-progress", `${progress}%`);
             track.style.setProperty("--journey-position", `${markerPosition}%`);
             track.style.setProperty("--marker-shift", progress <= 1 ? "0%" : progress >= 99 ? "-100%" : "-50%");
+            track.style.setProperty("--marker-color", metrics.netPnl < 0 ? "#a85f48" : metrics.netPnl > 0 ? "#58745f" : "#342f2a");
             track.setAttribute("aria-valuenow", progress.toFixed(1));
-            track.setAttribute("aria-valuetext", `${percentFormat.format(progress)}% of the logarithmic journey`);
-            marker.textContent = currencyFormat.format(currentBalance);
+            track.setAttribute("aria-valuetext", `${currencyFormat.format(metrics.netPnl)} net P/L`);
+            marker.textContent = `${metrics.netPnl > 0 ? "+" : ""}${currencyFormat.format(metrics.netPnl)}`;
             renderDots(progress);
 
-            const summary = currentBalance >= targetBalance
-                ? `Goal reached: the account has met the ${currencyFormat.format(targetBalance)} target.`
-                : `Current position: ${percentFormat.format(progress)}% of the journey on a logarithmic scale.`;
+            const summary = metrics.netPnl >= targetProfit
+                ? `Goal reached: net gains have met the ${currencyFormat.format(targetProfit)} target.`
+                : `${currencyFormat.format(metrics.gainNeeded)} in net gains remain to reach the target.`;
             document.getElementById("journey-progress-summary").textContent = summary;
 
             const lastTrade = metrics.lastTradeAt
