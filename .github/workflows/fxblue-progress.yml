@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: fxblue-progress-sync
@@ -26,21 +25,13 @@ jobs:
       - name: Fetch and calculate public FX Blue account metrics
         run: python scripts/sync_fxblue_progress.py
       - name: Publish changed snapshot
-        id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/fxblue-progress.json
           if git diff --cached --quiet; then
             echo "FX Blue metrics have not changed."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "Refresh FX Blue journey metrics"
           git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Request GitHub Pages rebuild
-        if: steps.publish.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST repos/traderprodxb/traderprodxb.github.io/pages/builds
