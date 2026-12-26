@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB - Compounding Journey & Distance-Based Matrix. Track absolute dollar-distance progression from $400 to $4,000,000 across interactive hierarchical stages.">
+    <meta name="description" content="TraderProDXB - Live account progress from £40 to £4,000,000, with daily performance and verified FX Blue trade-history data.">
     <title>Journey & Accountability | TraderProDXB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -381,6 +381,102 @@
 
         .stat-card .value.green { color: var(--bb-green); }
 
+        .stat-card .value.negative { color: var(--bb-red); }
+
+        .journey-progress-card { padding: clamp(1.5rem, 4vw, 3rem); }
+        .journey-progress-heading { text-align: center; margin-bottom: 2.5rem; }
+        .journey-progress-heading h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+        .journey-progress-heading p { color: var(--text-muted); }
+        .journey-progress-track {
+            position: relative;
+            height: 18px;
+            margin: 5rem 1rem 1.5rem;
+            border-radius: 999px;
+            background: #eee5d7;
+        }
+        .journey-progress-fill {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: var(--journey-progress, 0%);
+            border-radius: inherit;
+            background: linear-gradient(90deg, #a85f48, #58745f);
+            transition: width 0.6s ease;
+        }
+        .journey-progress-dots {
+            position: absolute;
+            inset: 50% 0 auto;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+        .journey-progress-dot {
+            width: 13px;
+            height: 13px;
+            border: 2px solid #fffaf1;
+            border-radius: 50%;
+            background: #b8aa98;
+            z-index: 1;
+        }
+        .journey-progress-dot.passed { background: #58745f; }
+        .journey-progress-dot.current {
+            width: 19px;
+            height: 19px;
+            margin: -3px;
+            background: #a85f48;
+            box-shadow: 0 0 0 4px rgba(168, 95, 72, 0.2);
+        }
+        .journey-progress-marker {
+            position: absolute;
+            left: var(--journey-position, 0%);
+            bottom: calc(100% + 1rem);
+            transform: translateX(var(--marker-shift, -50%));
+            white-space: nowrap;
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            background: var(--text-main);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 3px 12px rgba(76, 57, 40, 0.18);
+        }
+        .journey-progress-marker::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            border: 6px solid transparent;
+            border-top-color: var(--text-main);
+            transform: translateX(-50%);
+        }
+        .journey-progress-labels {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .journey-progress-summary {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .journey-progress-summary strong { color: var(--text-main); }
+        .journey-data-status {
+            margin-top: 1rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+        .journey-data-status.error { color: var(--bb-red); }
+
         /* Banner Wrap */
         .banner-wrap {
             text-align: center;
@@ -421,6 +517,10 @@
             .page-header h1 { font-size: 2.2rem; }
             .content-card { padding: 1.5rem 1rem; }
             .disclaimer-box { text-align: left; }
+            .journey-progress-track { margin-left: 0.35rem; margin-right: 0.35rem; }
+            .journey-progress-dot { width: 9px; height: 9px; }
+            .journey-progress-dot.current { width: 15px; height: 15px; margin: -3px; }
+            .journey-progress-labels { font-size: 0.78rem; }
         }
     </style>
     <link rel="stylesheet" href="site.css?v=clean">
@@ -468,73 +568,59 @@
 
     <section class="page-header">
         <h1>Compounding <span>Journey</span></h1>
-        <p>Interactive distance-based matrix. Click through Major Stages, Mini Stages, and Micro Trade Steps to navigate your path from $400 to $4,000,000.</p>
+        <p>A live view of the account’s progress from £40 toward £4,000,000, based on completed trades reported by FX Blue.</p>
     </section>
 
     <main class="container">
         <div class="stats-grid">
             <div class="stat-card">
                 <h3>Initial Capital</h3>
-                <div class="value">$400.00</div>
+                <div class="value">£40.00</div>
             </div>
             <div class="stat-card">
-                <h3>Current Equity Baseline</h3>
-                <div class="value green" id="stat-current-equity">$400.00</div>
+                <h3>Current Account Balance</h3>
+                <div class="value" id="stat-current-balance" aria-live="polite">—</div>
             </div>
             <div class="stat-card">
-                <h3>Active Trade Step</h3>
-                <div class="value" id="stat-progress-step">Trade 1 / 140</div>
+                <h3>Today’s Change (UTC)</h3>
+                <div class="value" id="stat-daily-change" aria-live="polite">—</div>
             </div>
             <div class="stat-card">
-                <h3>Active Stage</h3>
-                <div class="value green" id="stat-active-stage">Major 1 (Mini 1)</div>
+                <h3>Growth Since Start</h3>
+                <div class="value" id="stat-growth" aria-live="polite">—</div>
+            </div>
+            <div class="stat-card">
+                <h3>Still Needed to Target</h3>
+                <div class="value" id="stat-needed" aria-live="polite">—</div>
             </div>
         </div>
 
-        <!-- Interactive Hierarchical Explorer Card -->
-        <div class="content-card">
-            <div class="card-header-bar">
-                <div class="card-title">Interactive Roadmap Explorer</div>
-                
-                <div class="step-controller">
-                    <button class="btn-step btn-loss" onclick="handleTradeResult('loss')">▼ Loss (-1 Step)</button>
-                    <button class="btn-step btn-win" onclick="handleTradeResult('win')">▲ Win (+1 Step)</button>
-                </div>
-
-                <div class="active-badge" id="live-status">Current Position: Trade #1</div>
+        <section class="content-card journey-progress-card" aria-labelledby="journey-progress-title">
+            <div class="journey-progress-heading">
+                <h2 id="journey-progress-title">Your £40 → £4,000,000 Journey</h2>
+                <p>The marker follows the FX Blue balance. Dots use a logarithmic scale so the full £40-to-£4m journey stays visible.</p>
             </div>
-
-            <!-- Breadcrumb Path Navigator -->
-            <div class="explorer-section">
-                <div class="explorer-nav-path" id="explorerPath">
-                    <span>Viewing:</span> <button onclick="resetExplorer()">Master Roadmap</button>
-                </div>
-
-                <!-- Dynamic Clickable Grid Container -->
-                <div id="explorerGrid" class="button-grid">
-                    <!-- Populated dynamically via JS -->
-                </div>
+            <div
+                class="journey-progress-track"
+                id="journey-progress-track"
+                role="progressbar"
+                aria-label="Logarithmic progress from £40 to £4,000,000"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                aria-valuetext="Waiting for FX Blue data"
+            >
+                <div class="journey-progress-fill"></div>
+                <div class="journey-progress-dots" id="journey-progress-dots" aria-hidden="true"></div>
+                <div class="journey-progress-marker" id="journey-progress-marker">Waiting for data</div>
             </div>
-
-            <!-- Detailed Table Display for Selected Range -->
-            <p class="table-scroll-hint">Swipe horizontally to see all table columns.</p>
-            <div class="table-scroll" id="tableContainer">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Trade #</th>
-                            <th>Stage Hierarchy</th>
-                            <th>Start Balance</th>
-                            <th>Target Win (+1 Step)</th>
-                            <th>Risk Boundary (-1 Step)</th>
-                            <th>Step Distance ($)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="roadmap-rows">
-                    </tbody>
-                </table>
+            <div class="journey-progress-labels">
+                <span>START · £40</span>
+                <span>GOAL · £4,000,000</span>
             </div>
-        </div>
+            <p class="journey-progress-summary" id="journey-progress-summary">Waiting for the first verified FX Blue snapshot.</p>
+            <p class="journey-data-status" id="journey-data-status" role="status" aria-live="polite">FX Blue sync runs hourly. Daily change uses realized trade results for the UTC day.</p>
+        </section>
 
         <div class="banner-wrap">
             <a href="https://go.blackbull.com/visit/?bta=43394&nci=8011" target="_top">
@@ -554,183 +640,111 @@
     </footer>
 
     <script>
-        let currentTradeStep = 1;
-        let selectedMajor = null; // 1, 2, 3, or 4
-        let selectedMini = null;  // 1 to 7 within the major
-
-        const milestoneCheckpoints = [
-            400, 550, 800, 1100, 1500, 2100, 2900, 
-            4000, 5500, 8000, 11000, 15000, 21000, 29000,
-            40000, 55000, 80000, 110000, 150000, 210000, 290000,
-            400000, 550000, 800000, 1100000, 1500000, 2100000, 2900000, 4000000
-        ];
-
-        function calculateDistanceRoadmap() {
-            const trades = [];
-            let currentBalance = milestoneCheckpoints[0];
-
-            for (let i = 0; i < milestoneCheckpoints.length - 1; i++) {
-                const startVal = milestoneCheckpoints[i];
-                const endVal = milestoneCheckpoints[i + 1];
-                const stageDistance = endVal - startVal;
-                const stepDistance = stageDistance / 5; 
-
-                for (let microStep = 1; microStep <= 5; microStep++) {
-                    const tradeNum = (i * 5) + microStep;
-                    const majorStage = Math.floor(i / 7) + 1;
-                    const miniStage = i + 1;
-
-                    trades.push({
-                        tradeNum: tradeNum,
-                        majorStage: majorStage,
-                        miniStage: miniStage,
-                        microStep: microStep,
-                        startBalance: currentBalance,
-                        targetBalance: currentBalance + stepDistance,
-                        winDistance: stepDistance
-                    });
-
-                    currentBalance += stepDistance;
-                }
-            }
-
-            for (let i = 0; i < trades.length; i++) {
-                if (i === 0) {
-                    trades[i].lossBoundary = trades[i].startBalance - trades[i].winDistance;
-                } else {
-                    trades[i].lossBoundary = trades[i - 1].startBalance;
-                }
-            }
-
-            return trades;
-        }
-
-        const tradeData = calculateDistanceRoadmap();
-
-        function renderExplorer() {
-            const grid = document.getElementById('explorerGrid');
-            const path = document.getElementById('explorerPath');
-            grid.innerHTML = '';
-
-            if (selectedMajor === null) {
-                path.innerHTML = `<span>Viewing:</span> <strong>All 4 Major Stages</strong>`;
-                for (let m = 1; m <= 4; m++) {
-                    const startB = milestoneCheckpoints[(m - 1) * 7];
-                    const endB = milestoneCheckpoints[m * 7];
-                    const btn = document.createElement('button');
-                    btn.className = 'matrix-btn';
-                    btn.innerHTML = `<h4>Major Stage ${m}</h4><p>$${startB.toLocaleString()} &rarr; $${endB.toLocaleString()}</p>`;
-                    btn.onclick = () => { selectedMajor = m; renderExplorer(); };
-                    grid.appendChild(btn);
-                }
-            } else if (selectedMini === null) {
-                path.innerHTML = `<span>Viewing:</span> <button onclick="resetExplorer()">Major Stages</button> / <strong>Major Stage ${selectedMajor} (Mini Stages)</strong>`;
-                const startIdx = (selectedMajor - 1) * 7;
-                for (let i = 0; i < 7; i++) {
-                    const miniIdx = startIdx + i;
-                    const startB = milestoneCheckpoints[miniIdx];
-                    const endB = milestoneCheckpoints[miniIdx + 1];
-                    const btn = document.createElement('button');
-                    btn.className = 'matrix-btn';
-                    btn.innerHTML = `<h4>Mini Stage ${miniIdx + 1}</h4><p>$${startB.toLocaleString()} &rarr; $${endB.toLocaleString()}</p>`;
-                    btn.onclick = () => { selectedMini = miniIdx + 1; renderExplorer(); };
-                    grid.appendChild(btn);
-                }
-            } else {
-                path.innerHTML = `<span>Viewing:</span> <button onclick="resetExplorer()">Major Stages</button> / <button onclick="selectedMini=null; renderExplorer();">Major ${selectedMajor}</button> / <strong>Mini Stage ${selectedMini} (5 Micro Steps)</strong>`;
-                const miniTrades = tradeData.filter(t => t.miniStage === selectedMini);
-                miniTrades.forEach(trade => {
-                    const btn = document.createElement('button');
-                    btn.className = `matrix-btn ${trade.tradeNum === currentTradeStep ? 'active' : ''}`;
-                    btn.innerHTML = `<h4>Trade #${trade.tradeNum} (Step ${trade.microStep}/5)</h4><p>$${trade.startBalance.toLocaleString(undefined, {maximumFractionDigits:0})} &rarr; $${trade.targetBalance.toLocaleString(undefined, {maximumFractionDigits:0})}</p>`;
-                    btn.onclick = () => { currentTradeStep = trade.tradeNum; renderRoadmapTable(); };
-                    grid.appendChild(btn);
-                });
-            }
-        }
-
-        function resetExplorer() {
-            selectedMajor = null;
-            selectedMini = null;
-            renderExplorer();
-        }
-
-        function renderRoadmapTable() {
-            const tbody = document.getElementById('roadmap-rows');
-            tbody.innerHTML = '';
-
-            const currentTrade = tradeData[currentTradeStep - 1];
-
-            document.getElementById('live-status').innerText = `Current Position: Trade #${currentTradeStep}`;
-            document.getElementById('stat-progress-step').innerText = `Trade ${currentTradeStep} / 140`;
-            document.getElementById('stat-current-equity').innerText = `$${currentTrade.startBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-            document.getElementById('stat-active-stage').innerText = `Major ${currentTrade.majorStage} (Mini ${currentTrade.miniStage})`;
-
-            // Filter rows based on explorer selection
-            let filteredTrades = tradeData;
-            if (selectedMajor !== null && selectedMini === null) {
-                filteredTrades = tradeData.filter(t => t.majorStage === selectedMajor);
-            } else if (selectedMini !== null) {
-                filteredTrades = tradeData.filter(t => t.miniStage === selectedMini);
-            }
-
-            filteredTrades.forEach(trade => {
-                const row = document.createElement('tr');
-                row.id = `trade-row-${trade.tradeNum}`;
-
-                if (trade.microStep === 5) {
-                    row.classList.add('checkpoint-end');
-                }
-
-                if (trade.tradeNum < currentTradeStep) {
-                    row.classList.add('completed');
-                } else if (trade.tradeNum === currentTradeStep) {
-                    row.classList.add('active-step');
-                }
-
-                row.innerHTML = `
-                    <td>${trade.tradeNum} ${trade.tradeNum === currentTradeStep ? '<span class="live-tag">LIVE</span>' : ''}</td>
-                    <td style="color: var(--text-main); font-weight: 700;">Maj ${trade.majorStage} | Min ${trade.miniStage} (Step ${trade.microStep}/5)</td>
-                    <td>$${trade.startBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td style="color: var(--bb-green);">$${trade.targetBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td style="color: var(--bb-red);">$${trade.lossBoundary.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td style="color: var(--text-muted);">+$${trade.winDistance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                `;
-
-                tbody.appendChild(row);
-            });
-
-            renderExplorer();
-            scrollToActiveRow();
-        }
-
-        function handleTradeResult(result) {
-            if (result === 'win' && currentTradeStep < 140) {
-                currentTradeStep++;
-            } else if (result === 'loss' && currentTradeStep > 1) {
-                currentTradeStep--;
-            }
-            
-            // Automatically update explorer filter view to match active step if needed
-            const activeTrade = tradeData[currentTradeStep - 1];
-            selectedMajor = activeTrade.majorStage;
-            selectedMini = activeTrade.miniStage;
-
-            renderRoadmapTable();
-        }
-
-        function scrollToActiveRow() {
-            const activeRow = document.getElementById(`trade-row-${currentTradeStep}`);
-            const container = document.getElementById('tableContainer');
-            if (activeRow && container) {
-                const rowTop = activeRow.offsetTop - container.offsetTop;
-                container.scrollTop = rowTop - 150;
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            renderRoadmapTable();
+        const metricsUrl = new URL("data/fxblue-progress.json", document.baseURI);
+        const currencyFormat = new Intl.NumberFormat("en-GB", {
+            style: "currency",
+            currency: "GBP",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
         });
+        const percentFormat = new Intl.NumberFormat("en-GB", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+        const targetBalance = 4000000;
+        const dotCount = 21;
+
+        function renderDots(progress) {
+            const dots = document.getElementById("journey-progress-dots");
+            dots.replaceChildren();
+            for (let index = 0; index < dotCount; index += 1) {
+                const dotPosition = index / (dotCount - 1) * 100;
+                const dot = document.createElement("span");
+                dot.className = "journey-progress-dot";
+                if (dotPosition < progress) dot.classList.add("passed");
+                if (index === Math.round(progress / 100 * (dotCount - 1))) {
+                    dot.classList.add("current");
+                }
+                dots.appendChild(dot);
+            }
+        }
+
+        function renderMetrics(metrics) {
+            if (metrics.status !== undefined) {
+                throw new Error(metrics.message || "The FX Blue snapshot is not ready yet.");
+            }
+            if (
+                metrics.currency !== "GBP" ||
+                !Number.isFinite(metrics.currentBalance) ||
+                !Number.isFinite(metrics.dailyNet) ||
+                !Number.isFinite(metrics.growthPercent) ||
+                !Number.isFinite(metrics.logProgressPercent) ||
+                !(metrics.dailyPercent === null || Number.isFinite(metrics.dailyPercent)) ||
+                !(metrics.neededPercent === null || Number.isFinite(metrics.neededPercent))
+            ) {
+                throw new Error("The FX Blue snapshot is missing required account values.");
+            }
+
+            const currentBalance = metrics.currentBalance;
+            const dailyChange = document.getElementById("stat-daily-change");
+            const progress = Math.max(0, Math.min(100, metrics.logProgressPercent));
+            const marker = document.getElementById("journey-progress-marker");
+            const track = document.getElementById("journey-progress-track");
+
+            document.getElementById("stat-current-balance").textContent = currencyFormat.format(currentBalance);
+            dailyChange.textContent = metrics.dailyPercent === null
+                ? `${currencyFormat.format(metrics.dailyNet)} · % unavailable`
+                : `${metrics.dailyNet > 0 ? "+" : ""}${currencyFormat.format(metrics.dailyNet)} (${metrics.dailyPercent > 0 ? "+" : ""}${percentFormat.format(metrics.dailyPercent)}%)`;
+            dailyChange.classList.toggle("green", metrics.dailyNet > 0);
+            dailyChange.classList.toggle("negative", metrics.dailyNet < 0);
+            document.getElementById("stat-growth").textContent = `${metrics.growthPercent > 0 ? "+" : ""}${percentFormat.format(metrics.growthPercent)}%`;
+            document.getElementById("stat-needed").textContent = metrics.neededPercent === null
+                ? "Balance must be positive"
+                : metrics.neededPercent === 0
+                    ? "Goal reached"
+                    : `${percentFormat.format(metrics.neededPercent)}%`;
+
+            const markerPosition = Math.max(1, Math.min(99, progress));
+            track.style.setProperty("--journey-progress", `${progress}%`);
+            track.style.setProperty("--journey-position", `${markerPosition}%`);
+            track.style.setProperty("--marker-shift", progress <= 1 ? "0%" : progress >= 99 ? "-100%" : "-50%");
+            track.setAttribute("aria-valuenow", progress.toFixed(1));
+            track.setAttribute("aria-valuetext", `${percentFormat.format(progress)}% of the logarithmic journey`);
+            marker.textContent = currencyFormat.format(currentBalance);
+            renderDots(progress);
+
+            const summary = currentBalance >= targetBalance
+                ? `Goal reached: the account has met the ${currencyFormat.format(targetBalance)} target.`
+                : `Current position: ${percentFormat.format(progress)}% of the journey on a logarithmic scale.`;
+            document.getElementById("journey-progress-summary").textContent = summary;
+
+            const lastTrade = metrics.lastTradeAt
+                ? new Date(metrics.lastTradeAt).toLocaleString("en-GB", { timeZone: "UTC", timeZoneName: "short" })
+                : "no closed trades reported";
+            const syncedAt = new Date(metrics.syncedAt);
+            const syncLabel = Number.isNaN(syncedAt.getTime())
+                ? "last sync time unavailable"
+                : `snapshot synced ${syncedAt.toLocaleString("en-GB", { timeZone: "UTC", timeZoneName: "short" })}`;
+            const status = document.getElementById("journey-data-status");
+            status.classList.remove("error");
+            status.textContent = `FX Blue history · ${syncLabel} · latest closed trade: ${lastTrade} · UTC daily calculation`;
+        }
+
+        async function refreshMetrics() {
+            const status = document.getElementById("journey-data-status");
+            try {
+                const response = await fetch(`${metricsUrl.href}?refresh=${Date.now()}`, { cache: "no-store" });
+                if (!response.ok) throw new Error(`Snapshot request failed (${response.status}).`);
+                renderMetrics(await response.json());
+            } catch (error) {
+                status.classList.add("error");
+                status.textContent = `Live account data is unavailable: ${error.message}`;
+            }
+        }
+
+        renderDots(0);
+        refreshMetrics();
+        window.setInterval(refreshMetrics, 5 * 60 * 1000);
     </script>
 </body>
 </html>
