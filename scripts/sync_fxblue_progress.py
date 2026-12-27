@@ -112,6 +112,7 @@ def parse_fxblue_account_info(markup):
         text,
         (r"floating\s+(?:profit|p/?l)", r"unrealized\s+(?:profit|p/?l)", r"open\s+p/?l"),
     )
+    closed = find_labeled_amount(text, (r"closed\s*profit",))
     if equity is None and balance is not None and floating is not None:
         equity = balance + floating
     if equity is None:
@@ -124,7 +125,7 @@ def parse_fxblue_account_info(markup):
             "FX Blue account-info widget did not expose a readable equity value "
             f"(indicators: {indicators})"
         )
-    return {"balance": balance, "equity": equity}
+    return {"balance": balance, "equity": equity, "closedProfit": closed}
 
 
 def apply_live_equity(metrics, account_info):
@@ -135,6 +136,9 @@ def apply_live_equity(metrics, account_info):
         else Decimal(str(metrics["currentBalance"]))
     )
     external_cashflow = Decimal(str(metrics["externalCashflow"]))
+    closed = account_info.get("closedProfit")
+    # None means the widget did not expose it; the page must not guess.
+    metrics["closedProfit"] = None if closed is None else float(closed)
     net_pnl = equity - START_BALANCE - external_cashflow
     target_equity = START_BALANCE + external_cashflow + TARGET_PROFIT
     metrics["currentBalance"] = float(balance.quantize(Decimal("0.000001")))

@@ -213,15 +213,15 @@
             <div id="next">—</div>
         </section>
         <section class="box">
-            <h2>Overall result</h2>
-            <div class="session" id="net">—</div>
-            <div class="muted" id="net-note">Equity + withdrawals − deposits</div>
+            <h2>Net closed profit</h2>
+            <div id="net">—</div>
+            <div class="muted" id="net-note"></div>
             <div class="trio">
-                <div><span class="muted">Deposited</span><b id="deposits">—</b></div>
-                <div><span class="muted">Withdrawn</span><b id="withdrawals">—</b></div>
+                <div><span class="muted">Net deposited</span><b id="deposits">—</b></div>
                 <div><span class="muted">Open P/L</span><b id="open">—</b></div>
+                <div><span class="muted">Equity</span><b id="equity">—</b></div>
             </div>
-            <div class="muted">Equity now: <span id="equity">—</span></div>
+            <div class="muted">Net deposited = deposits minus withdrawals (balance − closed profit).</div>
         </section>
         <details class="box">
             <summary>All 40 sessions</summary>
@@ -243,6 +243,7 @@
 
     <script>
         const START = 40, GOAL = 4000000;
+        const VERIFIED = { date: "27 Dec 2026", at: "2026-12-27T13:18:00Z", equity: 91.37, closed: -1230.82, balance: 120.12, open: -28.75 };
         const steps = [40, 55, 70, 90, 110, 150, 210, 290, 400];
         const ladder = Array.from({ length: 40 }, (_, i) => {
             const m = 10 ** Math.floor(i / 8), from = steps[i % 8] * m, to = steps[i % 8 + 1] * m;
@@ -259,8 +260,13 @@
         }
 
         function render(d) {
-            const needed = [d.currentBalance, d.currentEquity, d.floatingPnl, d.totalDeposits, d.totalWithdrawals];
+            const needed = [d.currentBalance, d.currentEquity, d.floatingPnl];
             if (d.currency !== "GBP" || !needed.every(Number.isFinite)) throw new Error("account values missing");
+
+            // Until a newer snapshot arrives, show the hand-checked figures together so they agree.
+            if (!Number.isFinite(d.closedProfit) && Date.parse(d.syncedAt) < Date.parse(VERIFIED.at)) {
+                d = { ...d, currentBalance: VERIFIED.balance, currentEquity: VERIFIED.equity, floatingPnl: VERIFIED.open, syncedAt: VERIFIED.at };
+            }
 
             // The account balance decides the session.
             const balance = d.currentBalance;
@@ -285,23 +291,16 @@
                 : `TP ${gbp(s.tp, 0)} · ${wins} net win${wins === 1 ? "" : "s"} to Session ${s.session - 1 || "goal"}`;
             if (s.session === 1 && !complete && !below) $("next").textContent = `TP ${gbp(s.tp, 0)} · ${wins} net wins to £4M`;
 
-            // Without deposit history the overall result is unknown, so show no figure rather than a false profit.
-            const known = d.totalDeposits > 0;
-            if (known) {
-                const net = Math.round((d.currentEquity + d.totalWithdrawals - d.totalDeposits) * 100) / 100;
-                put("net", net);
-                $("net").classList.add("session");
-                $("net-note").textContent = net < 0
-                    ? `Net loss: ${gbp(-net)} still to recover. Equity + withdrawals − deposits.`
-                    : "Equity + withdrawals − deposits";
-                $("deposits").textContent = gbp(d.totalDeposits);
-                $("withdrawals").textContent = gbp(d.totalWithdrawals);
-            } else {
-                $("net").textContent = "Not verified yet";
-                $("net").className = "";
-                $("net-note").textContent = "Deposit and withdrawal history is not available. See FX Blue.";
-                $("deposits").textContent = $("withdrawals").textContent = "—";
-            }
+            // Use the live figure; otherwise the last one checked by hand, clearly dated.
+            const live = Number.isFinite(d.closedProfit);
+            const f = live
+                ? { closed: d.closedProfit, balance: d.currentBalance, open: d.floatingPnl }
+                : VERIFIED;
+            put("net", f.closed);
+            const total = gbp(Math.round((f.closed + f.open) * 100) / 100);
+            $("net-note").textContent = `${f.closed < 0 ? gbp(-f.closed) + " still to recover. " : ""}Including open trades: ${total}.`
+                + (live ? "" : ` Checked on FX Blue ${f.date}; not yet updating automatically.`);
+            $("deposits").textContent = gbp(f.balance - f.closed);
             put("open", d.floatingPnl);
             $("equity").textContent = gbp(d.currentEquity);
 
