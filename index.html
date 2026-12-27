@@ -330,17 +330,17 @@
             <p>This is a mechanical day-trading system built on a strict <span class="highlight">40-session staged equity ladder</span> from <span class="highlight">£40</span> to <span class="highlight">£4,000,000</span>.</p>
             
             <ul class="system-rules">
-                <li>Each session has a fixed start balance, fixed end balance, and locked daily TP = (End − Start) ÷ 5.</li>
-                <li>One complete session requires exactly <span class="highlight">40 net wins</span> (2 weeks × 4 trading days × 5 net wins per day).</li>
-                <li>Risk per trade is held at <span class="highlight">0.5–1 %</span> of current equity.</li>
-                <li>Position size = maximum whole-number size allowed by the broker (X20 margin adjustment applied) that still delivers the session’s daily TP at the target.</li>
-                <li>No averaging down. No discretionary adds. No flexible targets.</li>
-                <li>Only one position at a time. Directional accuracy is high; the only job is to execute the written size and locked TP without fallback.</li>
+                <li>Each session has a fixed start balance, end balance and TP: (End − Start) ÷ 5.</li>
+                <li>Stop loss equals TP. A losing trade cancels a winning one.</li>
+                <li>A session is complete at <span class="highlight">5 net wins</span>; the full ladder needs 200.</li>
+                <li>The current balance decides the session, moving up or down the ladder.</li>
+                <li>Each trade risks about <span class="highlight">4–8 %</span> of the session's starting balance.</li>
+                <li>Position size follows the <a href="positionsize.html">session size table</a>.</li>
+                <li>No averaging down. No discretionary adds. No flexible targets. One position at a time.</li>
             </ul>
 
             <div class="current-session">
-                <strong>Current location:</strong> Session 37<br>
-                £90 → £110 &nbsp;|&nbsp; Daily TP locked at £4
+                <strong>Current location:</strong> <a href="journey.html">see the live Journey page</a>
             </div>
 
             <p>After £400 the same ratios simply gain zeros. Every completed session is proof of the identity: the trader who already clears stages.</p>
