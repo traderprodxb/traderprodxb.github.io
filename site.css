@@ -562,3 +562,11 @@ select:focus-visible {
     }
 
 }
+
+/* Shared social bar and footer */
+.social-contacts-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; padding: 10px 1rem; border-bottom: 1px solid var(--border); }
+.social-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 20px; background: var(--bb-card); color: var(--text-muted); font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+.social-chip svg { width: 14px; height: 14px; fill: currentColor; }
+.site-footer { margin-top: 3rem; padding: 2rem 1rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+.site-footer .disclaimer-box { max-width: 950px; margin: 1rem auto 0; padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; text-align: left; font-size: 0.75rem; line-height: 1.6; }
+.site-footer .disclaimer-box p { margin: 0 0 0.7rem; }

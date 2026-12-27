@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB Track Record - Live FX Blue telemetry dashboard with verified execution metrics, equity curves, and risk analytics.">
+    <meta name="description" content="TraderProDXB Track Record - FX Blue account metrics, equity curve and drawdown.">
     <title>Track Record | TraderProDXB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,7 +274,7 @@
             body { font-size: 17px; }
         }
     </style>
-    <link rel="stylesheet" href="site.css?v=clean">
+    <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
     <header>
@@ -321,19 +321,13 @@
     <div class="container">
         <div class="page-header">
             <h1 class="page-title">Live Track Record</h1>
-            <p class="page-desc">Transparent live execution metrics powered exclusively by FX Blue read-only telemetry. Full visibility into equity, risk, and performance — no selective reporting.</p>
-        </div>
-
-        <!-- FX Blue Provider Card -->
-        <div class="provider-info-card">
-            <h3><span>📊</span> FX Blue Financial Telemetry</h3>
-            <p>FX Blue delivers institutional-grade, real-time analytics directly from the broker server. Equity curves, drawdowns, win rates, exposure, and trade statistics are calculated automatically and cannot be manually altered. This is the sole verification layer used on this page.</p>
+            <p class="page-desc">Account metrics published by FX Blue, including losses and drawdown.</p>
         </div>
 
         <!-- FX Blue Header -->
         <div class="page-header" style="margin-bottom: 2rem;">
             <h2 style="font-family: var(--font-heading); font-size: 1.9rem; font-weight: 700;">FX Blue Telemetry Dashboard</h2>
-            <p class="page-desc">Focused set of the most relevant live metrics. Each card includes a short glossary definition for clarity.</p>
+            <p class="page-desc">Each panel loads directly from FX Blue.</p>
         </div>
 
         <!-- Minimized FX Blue Widgets (6 most effective) -->
@@ -457,11 +451,12 @@
         </div>
     </div>
 
-    <footer>
+    <footer class="site-footer">
         <p>&copy; 2026 TraderProDXB. All Rights Reserved. Partnered with BlackBull Markets.</p>
-        <div class="disclaimer">
-            <p><strong>Financial & Risk Disclaimer:</strong> Trading foreign exchange (Forex), Contracts for Difference (CFDs), and other leveraged financial instruments carries a high level of risk and may not be suitable for all investors. Leverage can work against you as well as for you, and losses can exceed initial deposits. Before deciding to trade or invest, you should carefully consider your investment objectives, level of experience, and risk appetite.</p>
-            <p style="margin-top: 0.5rem;">All performance data and execution metrics published on this website are provided strictly for educational and informational purposes. Past performance is not indicative of future results. TraderProDXB is not a registered financial advisor or broker-dealer and does not provide personal financial advice. Any investment decisions made based on information contained on this site are solely the responsibility of the individual trader.</p>
+        <div class="disclaimer-box">
+            <p><strong>Affiliate disclosure:</strong> BlackBull Markets links on this site are affiliate links. TraderProDXB may earn a commission from them.</p>
+            <p><strong>Risk warning:</strong> Trading Forex, CFDs, digital assets and other leveraged products carries a high level of risk and may not be suitable for all investors. You can lose some or all of your capital. Do not trade money you cannot afford to lose.</p>
+            <p><strong>No financial advice:</strong> This site is a personal trading journal for information and accountability. It is not advice, a signal service or a solicitation, and TraderProDXB is not a broker, adviser or asset manager. Past performance does not indicate future results.</p>
         </div>
     </footer>
 
