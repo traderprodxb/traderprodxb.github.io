@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TraderProDXB - Live account progress from £40 to £4,000,000, with daily performance and verified FX Blue trade-history data.">
+    <meta name="description" content="TraderProDXB - Current session and progress from £40 to £4,000,000, from FX Blue account data.">
     <title>Journey & Accountability | TraderProDXB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,440 +98,31 @@
         .social-chip svg { width: 14px; height: 14px; fill: currentColor; }
         .social-chip:hover { color: #FFF; border-color: var(--bb-red); background: rgba(227, 27, 35, 0.1); transform: translateY(-1px); }
 
-        /* Page Layout & Sections */
-        .page-header {
-            padding: 3rem 2rem 1.5rem 2rem;
-            text-align: center;
-            background: radial-gradient(circle at 50% 20%, rgba(227, 27, 35, 0.12) 0%, transparent 60%);
-        }
-
-        .page-header h1 {
-            font-family: var(--font-heading);
-            font-size: 3rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            margin-bottom: 0.75rem;
-        }
-
-        .page-header h1 span { color: var(--bb-red); }
-
-        .page-header p {
-            color: var(--text-muted);
-            font-size: 1.15rem;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
-        .container { max-width: 1250px; margin: 0 auto; padding: 2rem; }
-
-        /* Cards & Content */
-        .content-card {
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2.5rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 12px 36px rgba(0,0,0,0.4);
-        }
-
-        .card-header-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--bb-red);
-            padding-bottom: 0.85rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .card-title {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #FFF;
-        }
-
-        /* Interactive Win/Loss Controls */
-        .step-controller {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: #0B0E14;
-            padding: 8px 16px;
-            border-radius: 30px;
-            border: 1px solid var(--border);
-        }
-
-        .btn-step {
-            border: none;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 800;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: all 0.2s ease;
-        }
-
-        .btn-win {
-            background: rgba(34, 197, 94, 0.2);
-            color: var(--bb-green);
-            border: 1px solid var(--bb-green);
-        }
-
-        .btn-win:hover {
-            background: var(--bb-green);
-            color: #000;
-            box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
-        }
-
-        .btn-loss {
-            background: rgba(227, 27, 35, 0.2);
-            color: var(--bb-red);
-            border: 1px solid var(--bb-red);
-        }
-
-        .btn-loss:hover {
-            background: var(--bb-red);
-            color: #FFF;
-            box-shadow: 0 0 12px rgba(227, 27, 35, 0.5);
-        }
-
-        .active-badge {
-            background: rgba(34, 197, 94, 0.15);
-            color: var(--bb-green);
-            border: 1px solid var(--bb-green);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        /* Interactive Hierarchy Explorer Styling */
-        .explorer-section {
-            margin-bottom: 2rem;
-        }
-
-        .explorer-nav-path {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 1rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-        }
-
-        .explorer-nav-path button {
-            background: none;
-            border: none;
-            color: var(--bb-green);
-            cursor: pointer;
-            font-family: var(--font-mono);
-            font-weight: 700;
-            text-decoration: underline;
-        }
-
-        .button-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .matrix-btn {
-            background: #0B0E14;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.25rem;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            color: #FFF;
-            font-family: var(--font-sans);
-        }
-
-        .matrix-btn:hover {
-            border-color: var(--bb-red);
-            background: var(--bb-card-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(227, 27, 35, 0.2);
-        }
-
-        .matrix-btn.active {
-            border-color: var(--bb-green);
-            background: rgba(34, 197, 94, 0.1);
-        }
-
-        .matrix-btn h4 {
-            font-family: var(--font-heading);
-            font-size: 1rem;
-            font-weight: 800;
-            margin-bottom: 0.35rem;
-            color: var(--text-main);
-        }
-
-        .matrix-btn p {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-        }
-
-        /* Table Styling */
-        .table-scroll {
-            max-height: 600px;
-            overflow-y: auto;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: rgba(7, 9, 14, 0.6);
-            scroll-behavior: smooth;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            text-align: center;
-        }
-
-        th {
-            background: #0B0E14;
-            color: var(--text-muted);
-            padding: 14px 12px;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            border-bottom: 1px solid var(--border);
-            text-transform: uppercase;
-            font-size: 0.72rem;
-            letter-spacing: 0.5px;
-        }
-
-        td {
-            padding: 11px 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            white-space: nowrap;
-        }
-
-        tr.checkpoint-end {
-            border-bottom: 2px solid rgba(227, 27, 35, 0.4);
-        }
-
-        tr.completed {
-            opacity: 0.35;
-            background: rgba(255, 255, 255, 0.01);
-        }
-
-        tr.active-step {
-            background: rgba(34, 197, 94, 0.18) !important;
-            font-weight: 700;
-            box-shadow: inset 4px 0 0 var(--bb-green);
-        }
-
-        tr.active-step td {
-            color: #FFFFFF;
-        }
-
-        .live-tag {
-            background: var(--bb-green);
-            color: #000;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 0.68rem;
-            font-weight: 800;
-            margin-left: 6px;
-        }
-
-        /* Summary Stats Cards Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .stat-card {
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .stat-card h3 {
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-card .value {
-            font-family: var(--font-mono);
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #FFFFFF;
-        }
-
-        .stat-card .value.green { color: var(--bb-green); }
-
-        .stat-card .value.negative { color: var(--bb-red); }
-        .journey-progress-card { padding: clamp(1.5rem, 4vw, 3rem); }
-        .account-breakdown { padding: 1.5rem; }
-        .account-breakdown h2 {
-            margin-bottom: 1rem;
-            color: var(--text-main);
-            font-family: var(--font-heading);
-            font-size: 1.15rem;
-            text-align: center;
-        }
-        .account-breakdown-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 0.75rem;
-        }
-        .account-breakdown-item {
-            min-width: 0;
-            padding: 1rem 0.75rem;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: #f7f0e5;
-            text-align: center;
-        }
-        .account-breakdown-item h3 {
-            margin-bottom: 0.4rem;
-            color: #655d52;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-        }
-        .account-breakdown-item .value {
-            color: #342f2a;
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            font-weight: 700;
-            overflow-wrap: anywhere;
-        }
-        .account-breakdown-item .value.green { color: #356c4c; }
-        .account-breakdown-item .value.negative { color: #a13f34; }
-        .journey-progress-heading { text-align: center; margin-bottom: 2.5rem; }
-        .journey-progress-heading h2 {
-            font-family: var(--font-heading);
-            font-size: clamp(1.4rem, 3vw, 2rem);
-            color: var(--text-main);
-            margin-bottom: 0.5rem;
-        }
-        .journey-progress-heading p { color: var(--text-muted); }
-        .journey-progress-track {
-            position: relative;
-            height: 18px;
-            margin: 5rem 1rem 1.5rem;
-            border-radius: 999px;
-            background: #eee5d7;
-        }
-        .journey-progress-fill {
-            position: absolute;
-            inset: 0 auto 0 0;
-            width: var(--journey-progress, 0%);
-            border-radius: inherit;
-            background: linear-gradient(90deg, #b85c49 0%, #a85f48 50%, #58745f 100%);
-            transition: width 0.6s ease;
-        }
-        .journey-break-even-line {
-            position: absolute;
-            left: 50%;
-            top: -0.8rem;
-            bottom: -0.8rem;
-            width: 2px;
-            background: #342f2a;
-            z-index: 2;
-        }
-        .journey-progress-dots {
-            position: absolute;
-            inset: 50% 0 auto;
-            display: flex;
-            justify-content: space-between;
-            transform: translateY(-50%);
-        }
-        .journey-progress-dot {
-            width: 13px;
-            height: 13px;
-            border: 2px solid #fffaf1;
-            border-radius: 50%;
-            background: #b8aa98;
-            z-index: 1;
-        }
-        .journey-progress-dot.passed { background: #58745f; }
-        .journey-progress-dot.current {
-            width: 19px;
-            height: 19px;
-            margin: -3px;
-            background: var(--marker-color, #a85f48);
-            box-shadow: 0 0 0 4px rgba(168, 95, 72, 0.2);
-        }
-        .journey-progress-marker {
-            position: absolute;
-            left: var(--journey-position, 0%);
-            bottom: calc(100% + 1rem);
-            transform: translateX(var(--marker-shift, -50%));
-            white-space: nowrap;
-            padding: 0.45rem 0.75rem;
-            border-radius: 999px;
-            background: var(--marker-color, var(--text-main));
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            font-weight: 700;
-            box-shadow: 0 3px 12px rgba(76, 57, 40, 0.18);
-        }
-        .journey-progress-marker::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            border: 6px solid transparent;
-            border-top-color: var(--marker-color, var(--text-main));
-            transform: translateX(-50%);
-        }
-        .journey-progress-labels {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-        .journey-progress-summary {
-            margin-top: 2rem;
-            text-align: center;
-            color: var(--text-muted);
-        }
-        .journey-progress-summary strong { color: var(--text-main); }
-        .journey-data-status {
-            margin-top: 1rem;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.82rem;
-        }
-        .journey-data-status.error { color: var(--bb-red); }
-
-        /* Banner Wrap */
-        .banner-wrap {
-            text-align: center;
-            margin: 2.5rem 0;
-            padding: 1.5rem;
-            background: var(--bb-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-        }
+        main { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem; }
+        h1, h2 { font-family: var(--font-heading); }
+        h1 { font-size: 1.1rem; text-transform: uppercase; color: var(--text-muted); text-align: center; }
+        .box .trio { margin: 0.75rem 0; }
+        .box { background: var(--bb-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-top: 1rem; }
+        .hero { text-align: center; }
+        .session { font-family: var(--font-heading); font-size: clamp(2.4rem, 12vw, 4rem); font-weight: 900; line-height: 1.1; }
+        .balance { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; }
+        .muted { color: var(--text-muted); font-size: 0.85rem; }
+        .bar { height: 14px; border-radius: 99px; background: #eee5d7; overflow: hidden; margin: 0.6rem 0; }
+        .bar i { display: block; height: 100%; width: 0; background: var(--bb-green); }
+        .ends { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.85rem; }
+        h2 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; }
+        .session.up, .session.down { font-size: 2.2rem; }
+        #net { font-size: 2.2rem; }
+        .trio b { display: block; font-family: var(--font-mono); font-size: 1.05rem; }
+        .up { color: var(--bb-green); } .down { color: #a13f34; }
+        summary { cursor: pointer; font-weight: 700; }
+        table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.75rem; margin-top: 0.75rem; }
+        td, th { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border); }
+        td:first-child, th:first-child { text-align: left; }
+        tr.now { background: #dfe8df; font-weight: 700; }
+        tr.done { color: var(--text-muted); }
+        #status { text-align: center; margin-top: 0.75rem; }
 
         /* Institutional Footer */
         footer { border-top: 1px solid var(--border); padding: 3.5rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; background: #040508; margin-top: 4rem; }
@@ -558,13 +149,7 @@
             .brand-logo-wrap { width: 100%; flex: 0 0 100%; }
             .nav-right-wrap { width: 100%; flex: 0 0 100%; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
             .nav-compact-wrap { width: 100%; overflow-x: auto; }
-            .page-header h1 { font-size: 2.2rem; }
-            .content-card { padding: 1.5rem 1rem; }
             .disclaimer-box { text-align: left; }
-            .journey-progress-track { margin-left: 0.35rem; margin-right: 0.35rem; }
-            .journey-progress-dot { width: 9px; height: 9px; }
-            .journey-progress-dot.current { width: 15px; height: 15px; margin: -3px; }
-            .journey-progress-labels { font-size: 0.78rem; }
         }
     </style>
     <link rel="stylesheet" href="site.css?v=clean">
@@ -610,103 +195,40 @@
         </a>
     </div>
 
-    <section class="page-header">
-        <h1>Compounding <span>Journey</span></h1>
-        <p>A live view of net trading gains from the original £40 capital toward £4,000,000. Losses, break-even, and open-trade equity are shown separately.</p>
-    </section>
-
-    <main class="container">
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Initial Capital</h3>
-                <div class="value">£40.00</div>
-            </div>
-            <div class="stat-card">
-                <h3>Current Balance</h3>
-                <div class="value" id="stat-current-balance" aria-live="polite">—</div>
-            </div>
-            <div class="stat-card">
-                <h3>Live Account Equity</h3>
-                <div class="value" id="stat-current-equity" aria-live="polite">—</div>
-            </div>
-            <div class="stat-card">
-                <h3>Net P/L vs £40 Start</h3>
-                <div class="value" id="stat-net-pnl" aria-live="polite">—</div>
-            </div>
-            <div class="stat-card">
-                <h3>Today’s Change (UTC)</h3>
-                <div class="value" id="stat-daily-change" aria-live="polite">—</div>
-            </div>
-            <div class="stat-card">
-                <h3>Growth Since Start</h3>
-                <div class="value" id="stat-growth" aria-live="polite">—</div>
-            </div>
-            <div class="stat-card">
-                <h3>Return Needed for £4M Gain</h3>
-                <div class="value" id="stat-needed" aria-live="polite">—</div>
-            </div>
-        </div>
-
-        <section class="content-card account-breakdown" aria-labelledby="account-breakdown-title">
-            <h2 id="account-breakdown-title">Deposits, Withdrawals & Trade Results</h2>
-            <div class="account-breakdown-grid">
-                <div class="account-breakdown-item">
-                    <h3>Total Deposits</h3>
-                    <div class="value" id="stat-deposits">—</div>
-                </div>
-                <div class="account-breakdown-item">
-                    <h3>Total Withdrawals</h3>
-                    <div class="value" id="stat-withdrawals">—</div>
-                </div>
-                <div class="account-breakdown-item">
-                    <h3>Realized Gains (Net)</h3>
-                    <div class="value green" id="stat-realized-gains">—</div>
-                </div>
-                <div class="account-breakdown-item">
-                    <h3>Realized Losses (Net)</h3>
-                    <div class="value negative" id="stat-realized-losses">—</div>
-                </div>
-                <div class="account-breakdown-item">
-                    <h3>Open-Trade P/L</h3>
-                    <div class="value" id="stat-floating-pnl">—</div>
-                </div>
-            </div>
+    <main>
+        <h1>Journey: £40 to £4,000,000</h1>
+        <section class="box hero" aria-live="polite">
+            <div class="muted">You are here</div>
+            <div class="session" id="session">—</div>
+            <div class="balance" id="balance">—</div>
+            <div class="muted">Account balance</div>
+            <div class="bar"><i id="ladder-bar"></i></div>
+            <div><strong id="ladder-pct">—</strong> of the ladder</div>
+            <div class="muted" id="money-pct"></div>
         </section>
-
-        <section class="content-card journey-progress-card" aria-labelledby="journey-progress-title">
-            <div class="journey-progress-heading">
-                <h2 id="journey-progress-title">Your £4,000,000 Net-Gain Goal</h2>
-                <p>The marker follows signed P/L from live FX Blue equity, including open positions. The symmetric log scale shows losses through break-even and onward to the gain target.</p>
-            </div>
-            <div
-                class="journey-progress-track"
-                id="journey-progress-track"
-                role="progressbar"
-                aria-label="Net profit and loss progress from losses through break-even to £4,000,000 in gains"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
-                aria-valuetext="Waiting for FX Blue data"
-            >
-                <div class="journey-progress-fill"></div>
-                <div class="journey-break-even-line" aria-hidden="true"></div>
-                <div class="journey-progress-dots" id="journey-progress-dots" aria-hidden="true"></div>
-                <div class="journey-progress-marker" id="journey-progress-marker">Waiting for data</div>
-            </div>
-            <div class="journey-progress-labels">
-                <span>LOSS</span>
-                <span>BREAK-EVEN · £0 P/L</span>
-                <span>GOAL · £4M GAINS</span>
-            </div>
-            <p class="journey-progress-summary" id="journey-progress-summary">Waiting for the first verified FX Blue equity snapshot.</p>
-            <p class="journey-data-status" id="journey-data-status" role="status" aria-live="polite">FX Blue sync runs hourly. Net P/L includes open positions; daily change uses realized trade results for the UTC day.</p>
+        <section class="box">
+            <h2>This session</h2>
+            <div class="ends"><span id="from">—</span><span id="to">—</span></div>
+            <div class="bar"><i id="session-bar"></i></div>
+            <div id="next">—</div>
         </section>
-
-        <div class="banner-wrap">
-            <a href="https://go.blackbull.com/visit/?bta=43394&nci=8011" target="_top">
-                <img border="0" src="https://blackbullmarkets.ck-cdn.com/tn/serve/?cid=573600" width="1200" height="630" style="max-width:100%; height:auto;" alt="BlackBull Partner">
-            </a>
-        </div>
+        <section class="box">
+            <h2>Overall result</h2>
+            <div class="session" id="net">—</div>
+            <div class="muted" id="net-note">Equity + withdrawals − deposits</div>
+            <div class="trio">
+                <div><span class="muted">Deposited</span><b id="deposits">—</b></div>
+                <div><span class="muted">Withdrawn</span><b id="withdrawals">—</b></div>
+                <div><span class="muted">Open P/L</span><b id="open">—</b></div>
+            </div>
+            <div class="muted">Equity now: <span id="equity">—</span></div>
+        </section>
+        <details class="box">
+            <summary>All 40 sessions</summary>
+            <table><thead><tr><th>Session</th><th>From</th><th>To</th><th>TP ×5</th></tr></thead><tbody id="ladder"></tbody></table>
+        </details>
+        <p class="muted" id="status" role="status">Loading FX Blue data…</p>
+        <p class="muted" style="text-align:center"><a href="https://www.fxblue.com/users/TraderProDXB4M" target="_blank" rel="noopener">Verify on FX Blue</a></p>
     </main>
 
     <footer>
@@ -720,134 +242,95 @@
     </footer>
 
     <script>
-        const metricsUrl = new URL("data/fxblue-progress.json", document.baseURI);
-        const currencyFormat = new Intl.NumberFormat("en-GB", {
-            style: "currency",
-            currency: "GBP",
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+        const START = 40, GOAL = 4000000;
+        const steps = [40, 55, 70, 90, 110, 150, 210, 290, 400];
+        const ladder = Array.from({ length: 40 }, (_, i) => {
+            const m = 10 ** Math.floor(i / 8), from = steps[i % 8] * m, to = steps[i % 8 + 1] * m;
+            return { session: 40 - i, from, to, tp: (to - from) / 5 };
         });
-        const percentFormat = new Intl.NumberFormat("en-GB", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-        const targetProfit = 4000000;
-        const dotCount = 21;
+        const gbp = (v, d = 2) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+        const signed = v => (v > 0 ? "+" : "") + gbp(v);
+        const $ = id => document.getElementById(id);
 
-        function renderDots(progress) {
-            const dots = document.getElementById("journey-progress-dots");
-            dots.replaceChildren();
-            for (let index = 0; index < dotCount; index += 1) {
-                const dotPosition = index / (dotCount - 1) * 100;
-                const dot = document.createElement("span");
-                dot.className = "journey-progress-dot";
-                if (dotPosition < progress) dot.classList.add("passed");
-                if (index === Math.round(progress / 100 * (dotCount - 1))) {
-                    dot.classList.add("current");
-                }
-                dots.appendChild(dot);
-            }
+        function put(id, value) {
+            const el = $(id);
+            el.textContent = signed(value);
+            el.className = value > 0 ? "up" : value < 0 ? "down" : "";
         }
 
-        function renderMetrics(metrics) {
-            if (metrics.status !== undefined) {
-                throw new Error(metrics.message || "The FX Blue snapshot is not ready yet.");
+        function render(d) {
+            const needed = [d.currentBalance, d.currentEquity, d.floatingPnl, d.totalDeposits, d.totalWithdrawals];
+            if (d.currency !== "GBP" || !needed.every(Number.isFinite)) throw new Error("account values missing");
+
+            // The account balance decides the session.
+            const balance = d.currentBalance;
+            const complete = balance >= GOAL, below = balance < START;
+            let i = ladder.findIndex(s => balance < s.to);
+            if (i < 0) i = 39;
+            const s = ladder[i];
+            const part = Math.max(0, Math.min(1, (balance - s.from) / (s.to - s.from)));
+            const pct = (i + part) / 40 * 100;
+
+            $("session").textContent = complete ? "Goal reached" : below ? "Below £40" : `Session ${s.session}`;
+            $("balance").textContent = gbp(balance);
+            $("ladder-bar").style.width = `${pct}%`;
+            $("ladder-pct").textContent = `≈ ${pct.toFixed(1)}%`;
+            $("money-pct").textContent = `${(balance / GOAL * 100).toFixed(4)}% of £4M in money terms`;
+            $("from").textContent = gbp(s.from, 0);
+            $("to").textContent = gbp(s.to, 0);
+            $("session-bar").style.width = `${part * 100}%`;
+            const wins = Math.ceil((s.to - balance) / s.tp - 1e-9);
+            $("next").textContent = complete ? "All 40 sessions complete."
+                : below ? `${gbp(START - balance)} needed to get back to the £40 start.`
+                : `TP ${gbp(s.tp, 0)} · ${wins} net win${wins === 1 ? "" : "s"} to Session ${s.session - 1 || "goal"}`;
+            if (s.session === 1 && !complete && !below) $("next").textContent = `TP ${gbp(s.tp, 0)} · ${wins} net wins to £4M`;
+
+            // Without deposit history the overall result is unknown, so show no figure rather than a false profit.
+            const known = d.totalDeposits > 0;
+            if (known) {
+                const net = Math.round((d.currentEquity + d.totalWithdrawals - d.totalDeposits) * 100) / 100;
+                put("net", net);
+                $("net").classList.add("session");
+                $("net-note").textContent = net < 0
+                    ? `Net loss: ${gbp(-net)} still to recover. Equity + withdrawals − deposits.`
+                    : "Equity + withdrawals − deposits";
+                $("deposits").textContent = gbp(d.totalDeposits);
+                $("withdrawals").textContent = gbp(d.totalWithdrawals);
+            } else {
+                $("net").textContent = "Not verified yet";
+                $("net").className = "";
+                $("net-note").textContent = "Deposit and withdrawal history is not available. See FX Blue.";
+                $("deposits").textContent = $("withdrawals").textContent = "—";
             }
-            if (
-                metrics.currency !== "GBP" ||
-                !Number.isFinite(metrics.currentBalance) ||
-                !Number.isFinite(metrics.currentEquity) ||
-                !Number.isFinite(metrics.netPnl) ||
-                !Number.isFinite(metrics.floatingPnl) ||
-                !Number.isFinite(metrics.totalDeposits) ||
-                !Number.isFinite(metrics.totalWithdrawals) ||
-                !Number.isFinite(metrics.realizedGains) ||
-                !Number.isFinite(metrics.realizedLosses) ||
-                !Number.isFinite(metrics.gainNeeded) ||
-                !Number.isFinite(metrics.dailyNet) ||
-                !Number.isFinite(metrics.growthPercent) ||
-                !Number.isFinite(metrics.journeyProgressPercent) ||
-                !(metrics.dailyPercent === null || Number.isFinite(metrics.dailyPercent)) ||
-                !(metrics.neededPercent === null || Number.isFinite(metrics.neededPercent))
-            ) {
-                throw new Error("The FX Blue snapshot is missing required account values.");
-            }
+            put("open", d.floatingPnl);
+            $("equity").textContent = gbp(d.currentEquity);
 
-            const currentBalance = metrics.currentBalance;
-            const currentEquity = metrics.currentEquity;
-            const dailyChange = document.getElementById("stat-daily-change");
-            const progress = Math.max(0, Math.min(100, metrics.journeyProgressPercent));
-            const marker = document.getElementById("journey-progress-marker");
-            const track = document.getElementById("journey-progress-track");
+            $("ladder").replaceChildren(...ladder.map((r, n) => {
+                const tr = document.createElement("tr");
+                if (complete || n < i) tr.className = "done";
+                else if (n === i && !below) tr.className = "now";
+                [r.session, gbp(r.from, 0), gbp(r.to, 0), gbp(r.tp, 0)].forEach(v => tr.insertCell().textContent = v);
+                return tr;
+            }));
 
-            document.getElementById("stat-current-balance").textContent = currencyFormat.format(currentBalance);
-            document.getElementById("stat-current-equity").textContent = currencyFormat.format(currentEquity);
-            document.getElementById("stat-deposits").textContent = currencyFormat.format(metrics.totalDeposits);
-            document.getElementById("stat-withdrawals").textContent = currencyFormat.format(metrics.totalWithdrawals);
-            document.getElementById("stat-realized-gains").textContent = currencyFormat.format(metrics.realizedGains);
-            document.getElementById("stat-realized-losses").textContent = currencyFormat.format(-metrics.realizedLosses);
-            const floatingPnl = document.getElementById("stat-floating-pnl");
-            floatingPnl.textContent = `${metrics.floatingPnl > 0 ? "+" : ""}${currencyFormat.format(metrics.floatingPnl)}`;
-            floatingPnl.classList.toggle("green", metrics.floatingPnl > 0);
-            floatingPnl.classList.toggle("negative", metrics.floatingPnl < 0);
-            const netPnl = document.getElementById("stat-net-pnl");
-            netPnl.textContent = `${metrics.netPnl > 0 ? "+" : ""}${currencyFormat.format(metrics.netPnl)}`;
-            netPnl.classList.toggle("green", metrics.netPnl > 0);
-            netPnl.classList.toggle("negative", metrics.netPnl < 0);
-            dailyChange.textContent = metrics.dailyPercent === null
-                ? `${currencyFormat.format(metrics.dailyNet)} · % unavailable`
-                : `${metrics.dailyNet > 0 ? "+" : ""}${currencyFormat.format(metrics.dailyNet)} (${metrics.dailyPercent > 0 ? "+" : ""}${percentFormat.format(metrics.dailyPercent)}%)`;
-            dailyChange.classList.toggle("green", metrics.dailyNet > 0);
-            dailyChange.classList.toggle("negative", metrics.dailyNet < 0);
-            document.getElementById("stat-growth").textContent = `${metrics.growthPercent > 0 ? "+" : ""}${percentFormat.format(metrics.growthPercent)}%`;
-            document.getElementById("stat-needed").textContent = metrics.neededPercent === null
-                ? "Balance must be positive"
-                : metrics.neededPercent === 0
-                    ? "Goal reached"
-                    : `${percentFormat.format(metrics.neededPercent)}%`;
-
-            const markerPosition = Math.max(1, Math.min(99, progress));
-            track.style.setProperty("--journey-progress", `${progress}%`);
-            track.style.setProperty("--journey-position", `${markerPosition}%`);
-            track.style.setProperty("--marker-shift", progress <= 1 ? "0%" : progress >= 99 ? "-100%" : "-50%");
-            track.style.setProperty("--marker-color", metrics.netPnl < 0 ? "#a85f48" : metrics.netPnl > 0 ? "#58745f" : "#342f2a");
-            track.setAttribute("aria-valuenow", progress.toFixed(1));
-            track.setAttribute("aria-valuetext", `${currencyFormat.format(metrics.netPnl)} net P/L`);
-            marker.textContent = `${metrics.netPnl > 0 ? "+" : ""}${currencyFormat.format(metrics.netPnl)}`;
-            renderDots(progress);
-
-            const summary = metrics.netPnl >= targetProfit
-                ? `Goal reached: net gains have met the ${currencyFormat.format(targetProfit)} target.`
-                : `${currencyFormat.format(metrics.gainNeeded)} in net gains remain to reach the target.`;
-            document.getElementById("journey-progress-summary").textContent = summary;
-
-            const lastTrade = metrics.lastTradeAt
-                ? new Date(metrics.lastTradeAt).toLocaleString("en-GB", { timeZone: "UTC", timeZoneName: "short" })
-                : "no closed trades reported";
-            const syncedAt = new Date(metrics.syncedAt);
-            const syncLabel = Number.isNaN(syncedAt.getTime())
-                ? "last sync time unavailable"
-                : `snapshot synced ${syncedAt.toLocaleString("en-GB", { timeZone: "UTC", timeZoneName: "short" })}`;
-            const status = document.getElementById("journey-data-status");
-            status.classList.remove("error");
-            status.textContent = `FX Blue history · ${syncLabel} · latest closed trade: ${lastTrade} · UTC daily calculation`;
+            const at = new Date(d.syncedAt);
+            const old = !(Date.now() - at.getTime() < 3 * 3600 * 1000);
+            $("status").textContent = `FX Blue snapshot: ${at.toLocaleString("en-GB", { timeZone: "Asia/Dubai", dateStyle: "medium", timeStyle: "short" })} Dubai time${old ? " · may be out of date" : ""}`;
+            $("status").classList.toggle("down", old);
         }
 
-        async function refreshMetrics() {
-            const status = document.getElementById("journey-data-status");
+        async function refresh() {
             try {
-                const response = await fetch(`${metricsUrl.href}?refresh=${Date.now()}`, { cache: "no-store" });
-                if (!response.ok) throw new Error(`Snapshot request failed (${response.status}).`);
-                renderMetrics(await response.json());
-            } catch (error) {
-                status.classList.add("error");
-                status.textContent = `Live account data is unavailable: ${error.message}`;
+                const r = await fetch(`data/fxblue-progress.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!r.ok) throw new Error(`request failed (${r.status})`);
+                render(await r.json());
+            } catch (e) {
+                $("status").textContent = `Account data unavailable: ${e.message}`;
+                $("status").className = "muted down";
             }
         }
-
-        renderDots(0);
-        refreshMetrics();
-        window.setInterval(refreshMetrics, 5 * 60 * 1000);
+        refresh();
+        setInterval(refresh, 5 * 60 * 1000);
     </script>
 </body>
 </html>
