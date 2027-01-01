@@ -15,8 +15,8 @@ from urllib.request import Request, urlopen
 ACCOUNT_URL = "https://www.fxblue.com/users/TraderProDXB4M"
 INFO_URL = "https://www.fxblue.com/fxbluechart.aspx?c=ch_accountinfo&id=TraderProDXB4M"
 OUTPUT_PATH = Path("data/fxblue-progress.json")
-# Totals from the logged-in history export of 30 Dec 2026.
-BASE_DEPOSITS, BASE_WITHDRAWALS = 1702.75, 402.67
+# Totals shown by MT5 on 1 Jan 2027.
+BASE_DEPOSITS, BASE_WITHDRAWALS = 1700.0, 400.0
 # Open-trade commissions move balance - closed profit by pennies.
 MIN_CASHFLOW = 1.0
 

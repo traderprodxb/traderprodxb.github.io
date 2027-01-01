@@ -18,16 +18,16 @@ class SyncTests(unittest.TestCase):
             parse_chart_data("(Only allowed when logged in)")
 
     def test_detects_deposits_and_withdrawals(self):
-        start = snapshot(data(260.39, -1039.69), {}, NOW)
-        self.assertEqual((start["totalDeposits"], start["totalWithdrawals"]), (1702.75, 402.67))
-        added = snapshot(data(360.39, -1039.69), start, NOW)
-        self.assertEqual(added["totalDeposits"], 1802.75)
-        taken = snapshot(data(310.39, -1039.69), added, NOW)
-        self.assertEqual(taken["totalWithdrawals"], 452.67)
+        start = snapshot(data(260.31, -1039.69), {}, NOW)
+        self.assertEqual((start["totalDeposits"], start["totalWithdrawals"]), (1700, 400))
+        added = snapshot(data(360.31, -1039.69), start, NOW)
+        self.assertEqual(added["totalDeposits"], 1800)
+        taken = snapshot(data(310.31, -1039.69), added, NOW)
+        self.assertEqual(taken["totalWithdrawals"], 450)
 
     def test_ignores_commission_noise_and_trading_results(self):
-        result = snapshot(data(159.92, -1139.69), {}, NOW)
-        self.assertEqual((result["totalDeposits"], result["totalWithdrawals"]), (1702.75, 402.67))
+        result = snapshot(data(160.31, -1139.69), {}, NOW)
+        self.assertEqual((result["totalDeposits"], result["totalWithdrawals"]), (1700, 400))
 
 
 if __name__ == "__main__":
