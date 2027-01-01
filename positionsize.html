@@ -413,7 +413,7 @@
         input.addEventListener("input", update);
         fetch(`data/fxblue-progress.json?t=${Date.now()}`, { cache: "no-store" })
             .then(r => r.json())
-            .then(d => { const old = !Number.isFinite(d.closedProfit) && Date.parse(d.syncedAt) < Date.parse("2026-12-27T13:18:00Z"); const b = old ? 120.12 : d.currentBalance; if (!input.value && Number.isFinite(b)) { input.value = b; update(); } })
+            .then(d => { const b = d.currentBalance; if (!input.value && Number.isFinite(b)) { input.value = b; update(); } })
             .catch(() => {});
         update();
     </script>
