@@ -313,7 +313,7 @@
             }));
 
             const at = new Date(d.syncedAt);
-            const old = !(Date.now() - at.getTime() < 3 * 3600 * 1000);
+            const old = !(Date.now() - at.getTime() < 36 * 3600 * 1000);
             $("status").textContent = `FX Blue snapshot: ${at.toLocaleString("en-GB", { timeZone: "Asia/Dubai", dateStyle: "medium", timeStyle: "short" })} Dubai time${old ? " · may be out of date" : ""}`;
             $("status").classList.toggle("down", old);
         }
